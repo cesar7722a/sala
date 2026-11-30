@@ -112,6 +112,7 @@ export async function createCourse(req, res) {
   // Responder ao cliente
   return res.status(201).json(course);
 }
+2;
 ```
 
 O código pode funcionar, mas observa as responsabilidades que esta função está a acumular:
