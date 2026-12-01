@@ -6,7 +6,7 @@ export interface Lesson {
   createdAt: Date;
 }
 
-export interface CreateLssonDTO {
+export interface CreateLessonDTO {
   courseId: string;
   title: string;
   durationMinutes: number;

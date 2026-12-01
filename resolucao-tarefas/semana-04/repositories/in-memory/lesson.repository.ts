@@ -1,4 +1,4 @@
-import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
+import { CreateLessonDTO, Lesson } from "../../types/lesson.types";
 import { ILessonRepository } from "../interfaces/lessons.repository.interface.js";
 
 export class InMemoryLessonRepository implements ILessonRepository {
@@ -14,7 +14,7 @@ export class InMemoryLessonRepository implements ILessonRepository {
     );
   }
 
-  create(data: CreateLssonDTO): Lesson {
+  create(data: CreateLessonDTO): Lesson {
     const lesson: Lesson = {
       id: crypto.randomUUID(),
       ...data,
