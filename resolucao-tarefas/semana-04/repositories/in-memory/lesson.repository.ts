@@ -1,5 +1,5 @@
 import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
-import { ILessonRepository } from "../interfaces/essons.repository.interface.js";
+import { ILessonRepository } from "../interfaces/lessons.repository.interface.js";
 
 export class InMemoryLessonRepository implements ILessonRepository {
   private lessons: Lesson[] = [];

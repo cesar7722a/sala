@@ -115,10 +115,36 @@ export class InMemoryLessonsRepository implements ILessonsRepository {
 **A tua solução:**
 
 ```typescript
-// Escreve aqui a tua solução
+import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
+import { ILessonRepository } from "../interfaces/essons.repository.interface.js";
+
+export class InMemoryLessonRepository implements ILessonRepository {
+  private lessons: Lesson[] = [];
+
+  findAllByCourse(courseId: string): Lesson[] {
+    return this.lessons.filter((l) => l.courseId === courseId);
+  }
+
+  findByTitleInCourse(courseId: string, title: string): Lesson | undefined {
+    return this.lessons.find(
+      (l) => l.courseId === courseId && l.title === title,
+    );
+  }
+
+  create(data: CreateLssonDTO): Lesson {
+    const lesson: Lesson = {
+      id: crypto.randomUUID(),
+      ...data,
+      createdAt: new Date(),
+    };
+
+    this.lessons.push(lesson);
+
+    return lesson;
+  }
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -143,10 +169,17 @@ export interface PaginatedResult<T> {
 **A tua solução:**
 
 ```typescript
-// Escreve aqui a tua solução
+import { Courses } from "../../types/courses.types";
+import { PaginatedResult } from "../../types/paginated.types";
+
+export interface ICourseRepository {
+  findCOursesWithPaginatio(
+    page: string,
+    limit: number,
+  ): PaginatedResult<Courses>;
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -172,10 +205,13 @@ app.post("/enrollments", (req, res) => {
 
 **A tua resposta:**
 
-- Responsabilidade 1 (Camada HTTP/Controller): ...
-- Responsabilidade 2 (Camada de Negócio/Service): ...
-- Responsabilidade 3 (Camada de Dados/Repository): ...
-- [ ] Concluído
+- Responsabilidade 1 (Camada HTTP/Controller):
+  a responsabilidade sa camada HTTP/controlle é de receber a requisicao e encaminhar ao service e aguakdade a resposta do service para deois enviar para o client
+- Responsabilidade 2 (Camada de Negócio/Service):
+  a validacao dos dados isso é uma regra de negocio e a as regras de negocios fica no service
+- Responsabilidade 3 (Camada de Dados/Repository):
+  a persistencia dos dados fica no repository e não no controller
+- [x] Concluído
 
 ---
 
