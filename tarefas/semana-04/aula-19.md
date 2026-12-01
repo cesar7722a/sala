@@ -73,7 +73,13 @@ import type { Lesson, CreateLessonDTO } from "../../types/lesson.types.js";
 
 export interface ILessonsRepository {
   findAllByCourse(courseId: string): Lesson[];
-  // Continua os outros dois métodos...
+ import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
+
+export interface ILessonRepository {
+  findAllByCourse(courseId: string): Lesson[];
+  findByTitleInCourse(courseId: string, title: string): Lesson | undefined;
+  create(data: CreateLssonDTO): Lesson;
+}
 }
 ```
 

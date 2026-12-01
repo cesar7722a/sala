@@ -1,0 +1,7 @@
+import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
+
+export interface ILessonRepository {
+  findAllByCourse(courseId: string): Lesson[];
+  findByTitleInCourse(courseId: string, title: string): Lesson | undefined;
+  create(data: CreateLssonDTO): Lesson;
+}
