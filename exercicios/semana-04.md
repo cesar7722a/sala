@@ -99,15 +99,24 @@ Aplicar o Princípio da Responsabilidade Única (SRP) e desacoplar a regra de ne
 4. Criar `TasksController` que instancia o service e trata o fluxo HTTP.
 
 ### Critérios de Avaliação
-- [ ] O Service não importa nada do Express (`req`, `res` não existem no Service).
-- [ ] O Service lança `ConflictError` se a tarefa já existir.
-- [ ] O Controller não manipula dados directamente, apenas orquestra a chamada.
+- [x] O Service não importa nada do Express (`req`, `res` não existem no Service).
+- [x] O Service lança `ConflictError` se a tarefa já existir.
+- [x] O Controller não manipula dados directamente, apenas orquestra a chamada.
 
 ### Espaço para Solução e Observações
 ```typescript
-// Cola a tua solução aqui
+// Implementado na Plataforma de Vídeo-Aulas (src/):
+// - src/types/course.types.ts (Course, CreateCourseDTO, ListCoursesQueryDTO, PaginatedResult<T>)
+// - src/repositories/interfaces/courses.repository.interface.ts (ICoursesRepository)
+// - src/repositories/in-memory/courses.repository.ts (InMemoryCoursesRepository)
+// - src/services/courses.service.ts (CoursesService sem Express, lançando AppError, ConflictError, NotFoundError)
+// - src/controllers/courses.controller.ts (CoursesController com arrow functions e delegação pura)
+// - src/routes/courses.routes.ts (Composição das dependências e ligação ao Router)
 ```
 **Observações e Aprendizados:**
+1. **Injecção de Dependência via Construtor:** `CoursesService` recebe a interface `ICoursesRepository` e não conhece o array em memória — amanhã podemos trocar por PostgreSQL/Prisma sem alterar o Service.
+2. **Binding do `this` com Arrow Functions:** No Express, passar métodos de classe como callbacks perde o contexto `this` se não forem declarados como *arrow functions* (`list = (req, res) => ...`).
+3. **Retorno Imutável no Repositório:** `findAll()` devolve `[...this.courses]` para proteger o estado interno da fonte de dados.
 
 ---
 

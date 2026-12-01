@@ -1,13 +1,15 @@
 import { Router } from "express";
-import { getCourses, getFeaturedCourses, getCourseById, createCourse, deleteCourse, } from "../controllers/courses.controller.js";
+import { InMemoryCoursesRepository } from "../repositories/in-memory/courses.repository.js";
+import { CoursesService } from "../services/courses.service.js";
+import { CoursesController } from "../controllers/courses.controller.js";
 import { adminGuard } from "../middlewares/adminGuard.js";
+const coursesRepository = new InMemoryCoursesRepository();
+const coursesService = new CoursesService(coursesRepository);
+const coursesController = new CoursesController(coursesService);
 const coursesRouter = Router();
-// 1. Rota mais específica PRIMEIRO (evita que /featured seja capturado por /:id)
-coursesRouter.get("/featured", getFeaturedCourses);
-// 2. Rotas gerais e com parâmetros
-coursesRouter.get("/", getCourses);
-coursesRouter.get("/:id", getCourseById);
-// 3. Rotas de escrita (DELETE protegido por adminGuard)
-coursesRouter.post("/", createCourse);
-coursesRouter.delete("/:id", adminGuard, deleteCourse);
+coursesRouter.get("/featured", coursesController.featured);
+coursesRouter.get("/", coursesController.list);
+coursesRouter.get("/:id", coursesController.getById);
+coursesRouter.post("/", coursesController.create);
+coursesRouter.delete("/:id", adminGuard, coursesController.delete);
 export default coursesRouter;
