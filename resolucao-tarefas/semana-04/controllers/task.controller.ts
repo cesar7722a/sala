@@ -1,3 +1,4 @@
+import { Request, Response } from "express";
 import { NotFoundError } from "../errors/not-found-error";
 
 const taksAll = [
@@ -8,12 +9,14 @@ const taksAll = [
   { name: "rfc", id: 5 },
 ];
 
-export function getTaskById(id: number) {
-  const task = taksAll.find((e) => e.id === id);
+export function getTaskById(req: Request, res: Response) {
+  const { id } = req.params;
+
+  const task = taksAll.find((e) => e.id === Number(id));
 
   if (!task) {
     throw new NotFoundError("nao tem nenhuma tarefa");
   }
 
-  return task;
+  res.status(200).json(task);
 }
