@@ -2,6 +2,8 @@ import { NextFunction, Request, Response } from "express";
 import { NotFoundError } from "../errors/not-found-error";
 import { ConflictError } from "../errors/conflict-error";
 import { UnauthorizedError } from "../errors/unauthorized-error";
+import { BadRquestErro } from "../errors/bad-request-error";
+import { ForbiddenError } from "../errors/forbiddent-error";
 
 const taksAll = [
   { name: "asd", id: 1 },
@@ -55,10 +57,7 @@ export function createTask(req: Request, res: Response, next: NextFunction) {
     const { name } = req.body;
 
     if (typeof name !== "string" || name.trim() === "") {
-      return res.status(400).json({
-        sucesso: false,
-        meassage: "E necessario o body para criar uma task!!",
-      });
+      throw new BadRquestErro("campos em falta para criar um curso");
     }
 
     const taskByName = taksAll.find(
@@ -83,7 +82,7 @@ export function deleteTask(req: Request, res: Response, next: NextFunction) {
     const id = Number(req.params.id);
 
     if (!adminKey || adminKey !== "123") {
-      throw new UnauthorizedError("Nao autorizado para eliminar essa task!!");
+      throw new ForbiddenError("Não tens permissão para aceder a este recurso");
     }
 
     const newTask = taksAll.filter((e) => e.id === id);
