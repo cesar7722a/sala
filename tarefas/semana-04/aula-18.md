@@ -122,6 +122,10 @@ Identifica:
 - O que pode acontecer ao ciclo de resposta?
 - Como deves organizar o fluxo para evitar respostas duplicadas?
 
+o erro é recurso não encontrado
+no ciclo de resposta pode ter duas mensagem de erro porque o express retorna uma resposra ao cliente e depois em caminha para o middlware de erro isso poder gerar respostas duplicada.
+para organizar e evitar as respostas duplicada precisomos de criar uma classs de erro que tratado do erro e em caminha para o middleware global de erro para ser tratado e gerear uma respostas para o cliente
+
 ---
 
 ### Nível 3 — Desafios avançados (11–13)
@@ -211,17 +215,11 @@ Para cada cenário, regista:
 
 **O que consegui implementar:**
 
--
+- **Onde tive dificuldades:**
 
-**Onde tive dificuldades:**
+- **Conceito que preciso de rever:**
 
--
-
-**Conceito que preciso de rever:**
-
--
-
-**O que aprendi sobre o tratamento global de erros:**
+- **O que aprendi sobre o tratamento global de erros:**
 
 -
 
