@@ -24,6 +24,7 @@
 **Enunciado:** Cria `types/lesson.types.ts` com a interface `Lesson` (`id`, `courseId`, `title`, `durationMinutes`, `createdAt`) e o DTO `CreateLessonDTO` (sem `id` nem `createdAt`).
 
 **Dica de arranque:**
+
 ```typescript
 export interface Lesson {
   id: string;
@@ -39,10 +40,23 @@ export interface CreateLessonDTO {
 ```
 
 **A tua solução:**
+
 ```typescript
-// Escreve aqui a tua solução
+export interface Lesson {
+  id: string;
+  courseId: string;
+  title: string;
+  durationMinutes: number;
+  createdAt: Date;
+}
+
+export interface CreateLssonDTO {
+  title: string;
+  durationMinutes: number;
+}
 ```
-- [ ] Concluído
+
+- [x] Concluído
 
 ---
 
@@ -53,6 +67,7 @@ export interface CreateLessonDTO {
 **Enunciado:** Cria `repositories/interfaces/lessons.repository.interface.ts` declarando a interface `ILessonsRepository` com os métodos: `findAllByCourse(courseId: string): Lesson[]`, `findByTitleInCourse(courseId: string, title: string): Lesson | undefined`, `create(data: CreateLessonDTO): Lesson`.
 
 **Dica de arranque:**
+
 ```typescript
 import type { Lesson, CreateLessonDTO } from "../../types/lesson.types.js";
 
@@ -63,9 +78,11 @@ export interface ILessonsRepository {
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -77,6 +94,7 @@ export interface ILessonsRepository {
 **Enunciado:** Cria a classe `InMemoryLessonsRepository implements ILessonsRepository` guardando as aulas num array `private lessons: Lesson[] = []`. Garante que `findAllByCourse` devolve apenas as aulas daquele `courseId`.
 
 **Dica de arranque:**
+
 ```typescript
 export class InMemoryLessonsRepository implements ILessonsRepository {
   private lessons: Lesson[] = [];
@@ -89,9 +107,11 @@ export class InMemoryLessonsRepository implements ILessonsRepository {
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -103,6 +123,7 @@ export class InMemoryLessonsRepository implements ILessonsRepository {
 **Enunciado:** Cria um tipo genérico `PaginatedResult<T>` contendo `{ page: number; limit: number; totalItems: number; totalPages: number; data: T[] }`. Demonstra como tipar o retorno de uma listagem de cursos usando `PaginatedResult<Course>`.
 
 **Dica de arranque:**
+
 ```typescript
 export interface PaginatedResult<T> {
   page: number;
@@ -114,9 +135,11 @@ export interface PaginatedResult<T> {
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -126,11 +149,15 @@ export interface PaginatedResult<T> {
 **Objectivo:** Treinar o olhar crítico de revisão de código.
 
 **Enunciado:** Lê o bloco abaixo e identifica **3 responsabilidades misturadas** que violam o Princípio da Responsabilidade Única (SRP):
+
 ```typescript
 app.post("/enrollments", (req, res) => {
   const { studentId, courseId } = req.body;
-  if (!studentId || !courseId) return res.status(400).json({ error: "Inválido" });
-  const exists = enrollmentsDB.find(e => e.studentId === studentId && e.courseId === courseId);
+  if (!studentId || !courseId)
+    return res.status(400).json({ error: "Inválido" });
+  const exists = enrollmentsDB.find(
+    (e) => e.studentId === studentId && e.courseId === courseId,
+  );
   if (exists) return res.status(409).json({ error: "Já inscrito" });
   enrollmentsDB.push({ id: "1", studentId, courseId });
   return res.status(201).json({ ok: true });
@@ -138,6 +165,7 @@ app.post("/enrollments", (req, res) => {
 ```
 
 **A tua resposta:**
+
 - Responsabilidade 1 (Camada HTTP/Controller): ...
 - Responsabilidade 2 (Camada de Negócio/Service): ...
 - Responsabilidade 3 (Camada de Dados/Repository): ...
@@ -152,11 +180,13 @@ app.post("/enrollments", (req, res) => {
 **Objectivo:** Isolar regras de negócio do protocolo HTTP.
 
 **Enunciado:** Cria `LessonsService` recebendo `ILessonsRepository` no construtor. Implementa `createLesson(data: CreateLessonDTO)` que:
+
 1. Lança `AppError` (400) se `durationMinutes <= 0`.
 2. Lança `ConflictError` (409) se já existir uma aula com o mesmo título no mesmo curso.
 3. Cria e devolve a aula.
 
 **Dica de arranque:**
+
 ```typescript
 export class LessonsService {
   constructor(private readonly lessonsRepository: ILessonsRepository) {}
@@ -168,9 +198,11 @@ export class LessonsService {
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -182,6 +214,7 @@ export class LessonsService {
 **Enunciado:** Cria um pequeno script `test-service.ts` que instancia `InMemoryLessonsRepository` e `LessonsService` **sem importar `express`**, cria uma aula com sucesso e depois tenta criar outra com o mesmo título dentro de um `try/catch`, imprimindo `err instanceof ConflictError`.
 
 **Dica de arranque:**
+
 ```typescript
 const repo = new InMemoryLessonsRepository();
 const service = new LessonsService(repo);
@@ -189,20 +222,23 @@ const service = new LessonsService(repo);
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução e o resultado no terminal
 ```
+
 - [ ] Concluído
 
 ---
 
 ## Tarefa 08 — Criar o `LessonsController` Fino
 
-**Objectivo:** Ligar o HTTP ao Service usando *arrow functions*.
+**Objectivo:** Ligar o HTTP ao Service usando _arrow functions_.
 
 **Enunciado:** Cria `LessonsController` recebendo `LessonsService` no construtor. Implementa o método `create = (req: Request, res: Response) => { ... }` que lê `courseId` de `req.params`, `title` e `durationMinutes` de `req.body`, chama `this.lessonsService.createLesson(...)` e retorna status `201`.
 
 **Dica de arranque:**
+
 ```typescript
 export class LessonsController {
   constructor(private readonly lessonsService: LessonsService) {}
@@ -214,9 +250,11 @@ export class LessonsController {
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -228,6 +266,7 @@ export class LessonsController {
 **Enunciado:** Em `lessons.routes.ts`, instancia `InMemoryLessonsRepository`, passa para `LessonsService`, passa para `LessonsController` e regista `POST /courses/:courseId/lessons` e `GET /courses/:courseId/lessons`.
 
 **Dica de arranque:**
+
 ```typescript
 const lessonsRepository = new InMemoryLessonsRepository();
 const lessonsService = new LessonsService(lessonsRepository);
@@ -237,9 +276,11 @@ lessonsRouter.post("/courses/:courseId/lessons", lessonsController.create);
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -251,9 +292,11 @@ lessonsRouter.post("/courses/:courseId/lessons", lessonsController.create);
 **Enunciado:** Explica por palavras tuas o que acontece se mudares `create = (req, res) => {}` para `create(req, res) {}` e fizeres `lessonsRouter.post("/", lessonsController.create)`. Por que `this.lessonsService` fica `undefined`?
 
 **A tua explicação:**
+
 ```text
 // Escreve aqui a explicação técnica
 ```
+
 - [ ] Concluído
 
 ---
@@ -267,6 +310,7 @@ lessonsRouter.post("/courses/:courseId/lessons", lessonsController.create);
 **Enunciado:** Na Plataforma de Vídeo-Aulas, não se pode criar uma aula para um curso que não existe! Altera o construtor do `LessonsService` para receber também `ICoursesRepository`. Antes de criar a aula, verifica `coursesRepository.findById(data.courseId)` e lança `NotFoundError` se o curso não existir.
 
 **Dica de arranque:**
+
 ```typescript
 constructor(
   private readonly lessonsRepository: ILessonsRepository,
@@ -275,9 +319,11 @@ constructor(
 ```
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -289,9 +335,11 @@ constructor(
 **Enunciado:** Por que razão `findAll()` no repositório em memória deve retornar `[...this.items]` em vez de `this.items` directamente? Demonstra o risco se o Service fizesse `.push()` ou `.sort()` no resultado de `findAll()`.
 
 **A tua explicação:**
+
 ```text
 // Escreve aqui
 ```
+
 - [ ] Concluído
 
 ---
@@ -303,9 +351,11 @@ constructor(
 **Enunciado:** No `CoursesService`, implementa `deleteCourse(id: string)` que verifica se o curso tem aulas usando `lessonsRepository.findAllByCourse(id)`. Se houver pelo menos 1 aula, lança `ConflictError("Não é possível eliminar um curso que possui aulas publicadas.")`.
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -317,15 +367,18 @@ constructor(
 **Objectivo:** Construir um novo módulo corporativo de raiz usando Controller-Service-Repository.
 
 **Enunciado:** Implementa o fluxo `POST /api/v1/enrollments` para inscrever um aluno num curso:
+
 1. `Enrollment` e `CreateEnrollmentDTO` (`studentId`, `courseId`).
 2. `IEnrollmentsRepository` + `InMemoryEnrollmentsRepository`.
 3. `EnrollmentsService`: valida se o curso existe (`NotFoundError` 404) e se o aluno já está inscrito nesse curso (`ConflictError` 409).
 4. `EnrollmentsController` + `enrollments.routes.ts` ligado ao `errorMiddleware` global.
 
 **A tua solução:**
+
 ```typescript
 // Indica os ficheiros criados e cola os trechos principais
 ```
+
 - [ ] Concluído
 
 ---
@@ -335,6 +388,7 @@ constructor(
 **Objectivo:** Validar todas as respostas HTTP com `errorMiddleware` e 3 camadas.
 
 **Enunciado:** Inicia o teu servidor de tarefas e testa os 5 cenários no Postman/curl registando o status code e JSON retornado:
+
 1. Criar aula em curso inexistente ➔ esperado `404` (`NotFoundError`).
 2. Criar aula com duração `-10` ➔ esperado `400` (`AppError`).
 3. Criar aula com título duplicado no mesmo curso ➔ esperado `409` (`ConflictError`).
@@ -342,7 +396,9 @@ constructor(
 5. Forçar um erro de programação (`throw new Error("boom")`) ➔ esperado `500 Internal Server Error` sem vazar stack trace.
 
 **Registo de testes:**
+
 ```text
 // Cola aqui os resultados observados
 ```
+
 - [ ] Concluído
