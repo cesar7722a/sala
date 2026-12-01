@@ -1,5 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { NotFoundError } from "../errors/not-found-error";
+import { ConflictError } from "../errors/conflict-error";
+import { UnauthorizedError } from "../errors/unauthorized-error";
 
 const taksAll = [
   { name: "asd", id: 1 },
@@ -8,6 +10,7 @@ const taksAll = [
   { name: "umj", id: 4 },
   { name: "rfc", id: 5 },
 ];
+let idAll = 6;
 
 export function getTaskById(req: Request, res: Response, next: NextFunction) {
   try {
@@ -28,7 +31,11 @@ export function getTaskById(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-export function getTaskByName(req: Request, res: Response, next: NextFunction) {
+export function getTaskByName(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const task = undefined;
 
@@ -41,4 +48,50 @@ export function getTaskByName(req: Request, res: Response, next: NextFunction) {
   } catch (error) {
     next(error);
   }
+}
+
+export function createTask(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { name } = req.body;
+
+    if (typeof name !== "string" || name.trim() === "") {
+      return res.status(400).json({
+        sucesso: false,
+        meassage: "E necessario o body para criar uma task!!",
+      });
+    }
+
+    const taskByName = taksAll.find(
+      (e) => e.name.toLowerCase() === name.toLowerCase(),
+    );
+
+    if (taskByName) {
+      throw new ConflictError("ja existe uma task com esse nome");
+    }
+
+    taksAll.push({ name: name, id: idAll++ });
+
+    res.status(201).json(taksAll);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export function deleteTask(req: Request, res: Response, next: NextFunction) {
+  try {
+    const adminKey = req.headers["x-admin-key"];
+    const id = Number(req.params.id);
+
+    if (!adminKey || adminKey === "123") {
+      throw new UnauthorizedError("Nao autorizado para eliminar essa task!!");
+    }
+
+    const newTask = taksAll.filter((e) => e.id === id);
+
+    if (!newTask) {
+      throw new NotFoundError("Task n\ao encontrada!!");
+    }
+
+    res.status(204).send();
+  } catch (error) {}
 }
