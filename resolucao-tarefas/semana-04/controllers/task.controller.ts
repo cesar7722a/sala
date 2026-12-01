@@ -82,7 +82,7 @@ export function deleteTask(req: Request, res: Response, next: NextFunction) {
     const adminKey = req.headers["x-admin-key"];
     const id = Number(req.params.id);
 
-    if (!adminKey || adminKey === "123") {
+    if (!adminKey || adminKey !== "123") {
       throw new UnauthorizedError("Nao autorizado para eliminar essa task!!");
     }
 
@@ -93,5 +93,7 @@ export function deleteTask(req: Request, res: Response, next: NextFunction) {
     }
 
     res.status(204).send();
-  } catch (error) {}
+  } catch (error) {
+    next(error);
+  }
 }
