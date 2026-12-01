@@ -1,3 +1,4 @@
+import { AppError } from "../errors/AppError.js";
 // 2. Base de Dados em memória para simulação corporativa
 const courses = [
     {
@@ -28,9 +29,9 @@ export function getCourses(req, res) {
     const search = typeof req.query.search === "string" ? req.query.search.toLowerCase() : "";
     const minPrice = req.query.minPrice ? Number(req.query.minPrice) : undefined;
     const maxPrice = req.query.maxPrice ? Number(req.query.maxPrice) : undefined;
-    // Validação: se minPrice for maior que maxPrice, lança erro para o errorHandler central
+    // Validação: se minPrice for maior que maxPrice, lança erro operacional para o middleware global
     if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
-        throw new Error("O preço mínimo não pode ser superior ao preço máximo!");
+        throw new AppError("O preço mínimo não pode ser superior ao preço máximo!", 400);
     }
     // 2. Paginação defensiva (padrão: página 1, limite 5; limite máximo de segurança: 20)
     const page = Math.max(1, Number(req.query.page) || 1);

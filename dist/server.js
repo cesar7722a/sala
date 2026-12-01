@@ -1,7 +1,7 @@
 import express from "express";
 import process from "node:process";
 import { requestLoggerAndTimer } from "./middlewares/logger.js";
-import { errorHandler } from "./middlewares/errorHandler.js";
+import errorMiddleware from "./middlewares/error.middleware.js";
 import apiRouter from "./routes/index.js";
 export const app = express();
 // 1. Middlewares Globais de Infra-estrutura
@@ -26,7 +26,7 @@ app.use((req, res) => {
     });
 });
 // 5. Middleware Global de Tratamento de Erros (4 argumentos)
-app.use(errorHandler);
+app.use(errorMiddleware);
 // 6. Arranque do Servidor
 const PORT = 3333;
 const isMain = process.argv[1]?.endsWith("server.ts");

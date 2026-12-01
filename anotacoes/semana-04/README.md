@@ -7,12 +7,10 @@
 - Implementar classes de erro personalizadas (`AppError`) e um middleware centralizado para intercepção global de excepções.
 - Estruturar a configuração da aplicação de forma centralizada e segura.
 
-## 2. Conteúdos Previstos
-- [ ] O padrão Controller-Service-Repository (camada de apresentação, lógica de domínio, acesso a dados).
-- [ ] DTOs (Data Transfer Objects) e contratos tipados de entrada e saída.
-- [ ] Princípio da Responsabilidade Única (SRP) e Inversão de Dependências (DIP).
-- [ ] Classes de excepção de domínio (`AppError`, `NotFoundError`, etc.).
-- [ ] Middleware global de tratamento de erros no Express: `(err, req, res, next)`.
+## 2. Conteúdos Previstos e Aulas
+- [x] **Aula 18:** [`aula-18-introducao-arquitectura-controller-service-repository.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-04/aula-18-introducao-arquitectura-controller-service-repository.md) — Introdução ao padrão Controller-Service-Repository, SRP e implementação da hierarquia de erros (`AppError`, `NotFoundError`, `UnauthorizedError`, `ConflictError` e `errorMiddleware`).
+- [ ] **Aula 19:** [`aula-19-controller-service-repository-e-dtos.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-04/aula-19-controller-service-repository-e-dtos.md) — Refactorização Prática em 3 Camadas: DTOs, Contratos (`Interfaces`), Services puros com `AppError` e Repositories em memória.
+- [ ] Inversão de Dependências (DIP) e Factory de Serviços (`FileStorageRepository` vs `InMemoryRepository`).
 - [ ] Configuração e validação de variáveis de ambiente no arranque.
 
 ## 3. Exercícios Práticos da Semana

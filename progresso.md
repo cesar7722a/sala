@@ -6,11 +6,11 @@ Este ficheiro serve como o teu diário de bordo e painel de controlo técnico. D
 
 ## 1. Visão Geral do Progresso
 
-- **Estado Actual:** ✅ Semana 03 Concluída com Distinção! Próxima: Semana 04 — Arquitectura Controller-Service-Repository e SOLID
-- **Horas Acumuladas:** 27.0 / 108 horas previstas (27h00 concluídas: 18h00 Fase 1 + 9h00 Semana 03)
+- **Estado Actual:** 🔄 Semana 04 em Curso (Fase 2: APIs e Arquitectura) — Arquitectura Controller-Service-Repository, Hierarquia de Erros (`AppError`) e SOLID
+- **Horas Acumuladas:** 28.5 / 108 horas previstas (28h30 concluídas: 18h00 Fase 1 + 9h00 Semana 03 + 1h30 Semana 04)
 - **Semanas Concluídas:** 3 / 12 semanas (Semanas 01, 02 e 03 100% concluídas)
-- **Exercícios Concluídos:** 10 (Exercícios formais 3.1, 3.2 e 3.3 + Desafio Integrador da Semana 03 concluído com sucesso)
-- **Funcionalidades Aplicadas na Empresa:** Plataforma de Vídeo-Aulas (API v1 completa com prefixo `/api/v1`, Router Centralizador, sub-recursos `/courses/:courseId/lessons`, guard administrativo `x-admin-key`, medição de performance `X-Response-Time`, paginação defensiva, filtros e middleware global de erros de 4 parâmetros)
+- **Exercícios Concluídos:** 11 (Semanas 01–03 completas + Exercício 4.1 da Semana 04 concluído)
+- **Funcionalidades Aplicadas na Empresa:** Plataforma de Vídeo-Aulas (API v1 modular com hierarquia de excepções `AppError`, `NotFoundError`, `ConflictError`, `UnauthorizedError` e `errorMiddleware` global com logging seguro)
 
 **Conteúdos abordados na preparação da Aula 15:**
 
@@ -30,7 +30,7 @@ Este ficheiro serve como o teu diário de bordo e painel de controlo técnico. D
 | **01** | Node.js, V8, libuv e Ambiente TypeScript           |     9 / 9h      |  ✅ Concluído  |                                                 Exercícios 1.1 a 1.3 e pipeline de build/start concluídos e a criação do repo hospital_api e as configurações aprendido durante a semana                                                  | Data 2026-11-14   |
 | **02** | JavaScript Assíncrono, Event Loop e Streams        |     9 / 9h      |  ✅ Concluído  |                                                              Exercícios 2.1 a 2.3, `safeAsync`, ADR-001, Ingestão de Vídeo e Bootstrap Integrador concluídos com distinção.                                                               | Data 2026-11-21   |
 | **03** | Protocolo HTTP, REST e Express.js                  |    9h00 / 9h    |  ✅ Concluído  | Exercícios 3.1, 3.2, 3.3 e Desafio Integrador v1 concluídos com distinção. API modular com prefixo `/api/v1`, sub-recursos de aulas, guard de admin, paginação defensiva e middleware global de erros. | Data 2026-11-28   |
-| **04** | Arquitectura Controller-Service-Repository & SOLID |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
+| **04** | Arquitectura Controller-Service-Repository & SOLID |    1h30 / 9h    |  🔄 Em Curso   | Aula 18 e Exercício 4.1 concluídos: Hierarquia `AppError` (`NotFoundError`, `ConflictError`, `UnauthorizedError`), `errorMiddleware` global integrado no `server.ts` e introdução ao padrão Controller-Service-Repository (SRP). | -                 |
 | **05** | PostgreSQL, Modelação e Prisma ORM                 |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
 | **06** | Validação com Zod e Tratamento Global de Erros     |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
 | **07** | Autenticação com JWT e Hashing Criptográfico       |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
@@ -57,6 +57,7 @@ _Legenda de Estado: ⏳ Por Iniciar | 🔄 Em Curso | ✅ Concluído_
 | 2026-11-23 | Semana 03 | Exercício 3.1: CRUD Básico com Express e TS       | ✅ Concluído | Roteamento RESTful, `express.json()`, status 200, 201 Created, 204 No Content e 404 Not Found.                       |
 | 2026-11-24 | Semana 03 | Exercício 3.2: Middleware de Auditoria & Tempo    | ✅ Concluído | `process.hrtime.bigint()`, interceptação de `res.send`, cabeçalho `X-Response-Time` e evento `res.finish`.           |
 | 2026-11-25 | Semana 03 | Exercício 3.3: Filtros & Paginação Defensiva      | ✅ Concluído | Query strings (`req.query`), limites com `Math.min/max`, busca textual e middleware global de erros de 4 argumentos. |
+| 2026-11-30 | Semana 04 | Exercício 4.1: Hierarquia `AppError` e Middleware | ✅ Concluído | `AppError` base, subclasses (`404`, `401`, `409`) e `errorMiddleware` global sem vazar stack traces no HTTP 500.      |
 
 ---
 
@@ -87,4 +88,5 @@ _Legenda de Estado: ⏳ Por Iniciar | 🔄 Em Curso | ✅ Concluído_
 - [x] **Concluir a Fase 1 (Fundamentos de Node.js):** 18h00 / 108h cumpridas com 100% de aproveitamento.
 - [x] **Iniciar a Fase 2 (Semana 03 — Segunda-feira):** Protocolo HTTP, REST e Express.js — Arquitectura cliente-servidor, métodos HTTP, status codes, routing, middlewares e primeiros endpoints REST da plataforma de vídeo-aulas.
 - [x] **Concluir a Semana 03:** Protocolo HTTP, REST e Express.js — 9h00 / 9h00 cumpridas com 100% de aproveitamento (CRUD, Middlewares, Paginação, Erros Globais e Desafio Integrador v1).
-- [ ] **Iniciar a Semana 04 (Segunda-feira):** Arquitectura Controller-Service-Repository e Princípios SOLID aplicados à Plataforma de Vídeo-Aulas.
+- [x] **Iniciar a Semana 04 (Aula 18):** Hierarquia de Erros (`AppError`) + `errorMiddleware` global + teoria de Controller-Service-Repository.
+- [ ] **Aula 19 (Hoje):** Implementar na prática a arquitectura Controller-Service-Repository com DTOs e Contratos (Exercício 4.2) na Plataforma de Vídeo-Aulas.

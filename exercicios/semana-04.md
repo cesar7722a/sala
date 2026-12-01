@@ -21,14 +21,61 @@ Eliminar blocos `try/catch` repetitivos e garantir que respostas de erro interna
 3. Middleware global que responde em formato JSON: `{ status: "error", message: string }`.
 
 ### Critérios de Avaliação
-- [ ] Erros instanciados com `AppError` retornam o seu status code específico.
-- [ ] Erros desconhecidos (ex.: erro de sintaxe) retornam 500 com mensagem genérica "Internal Server Error" sem vazar detalhes internos.
+- [x] Erros instanciados com `AppError` retornam o seu status code específico.
+- [x] Erros desconhecidos (ex.: erro de sintaxe) retornam 500 com mensagem genérica "Internal Server Error" sem vazar detalhes internos.
 
 ### Espaço para Solução e Observações
 ```typescript
-// Cola a tua solução aqui
+// src/errors/AppError.ts
+export class AppError extends Error {
+  public readonly statusCode: number;
+  public readonly isOperational: boolean;
+
+  constructor(message: string, statusCode = 400) {
+    super(message);
+    this.statusCode = statusCode;
+    this.isOperational = true;
+    this.name = this.constructor.name;
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+// src/errors/NotFoundError.ts | UnauthorizedError.ts | ConflictError.ts
+export default class NotFoundError extends AppError {
+  constructor(message: string) { super(message, 404); }
+}
+
+// src/middlewares/error.middleware.ts
+export default function errorMiddleware(
+  err: unknown,
+  req: Request,
+  res: Response,
+  _next: NextFunction,
+): void {
+  if (err instanceof AppError) {
+    res.status(err.statusCode).json({
+      status: "error",
+      message: err.message,
+    });
+    return;
+  }
+
+  console.error("💥 [Erro Inesperado 500]:", {
+    method: req.method,
+    url: req.originalUrl,
+    message: err instanceof Error ? err.message : "Erro desconhecido",
+    stack: err instanceof Error ? err.stack : undefined,
+  });
+
+  res.status(500).json({
+    status: "error",
+    message: "Internal Server Error",
+  });
+}
 ```
 **Observações e Aprendizados:**
+1. **Herança de `Error` + `instanceof AppError`:** Permite distinguir falhas operacionais esperadas (400, 401, 404, 409) de bugs inesperados (500) num único ponto central da aplicação.
+2. **Segurança em Produção:** Erros 500 são registados internamente no log do servidor, mas o cliente recebe apenas `"Internal Server Error"`, sem vazar *stack traces* ou detalhes internos.
 
 ---
 

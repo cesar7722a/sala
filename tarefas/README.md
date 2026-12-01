@@ -27,3 +27,7 @@ Esta directoria contém as **tarefas diárias de consolidação técnica** para 
   - [`semana-03/aula-13.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-03/aula-13.md): 15 Exercícios de Middlewares, Intercepção de Fluxo, Cabeçalhos e Medição de Performance.
   - [`semana-03/aula-14.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-03/aula-14.md): 15 Exercícios de Filtros, Paginação Defensiva (req.query) e Tratamento Centralizado de Erros.
   - [`semana-03/aula-15.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-03/aula-15.md): 15 Exercícios de Organização Modular com `express.Router()`, Separação em Controllers e Middlewares de Rota.
+
+- **Semana 04: Arquitectura Controller-Service-Repository & SOLID**
+  - [`semana-04/aula-18.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-04/aula-18.md): 15 Exercícios de Hierarquia de Erros Customizados (`AppError`, `NotFoundError`, `ConflictError`, `UnauthorizedError`) e Middleware Global.
+  - [`semana-04/aula-19.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-04/aula-19.md): 15 Exercícios de Arquitectura em 3 Camadas (Controller-Service-Repository), DTOs, Contratos com Interfaces e Injecção de Dependências.

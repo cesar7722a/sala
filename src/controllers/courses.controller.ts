@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { AppError } from "../errors/AppError.js";
 
 // 1. Tipagem da Entidade de Curso
 export interface Course {
@@ -42,9 +43,12 @@ export function getCourses(req: Request, res: Response) {
   const minPrice = req.query.minPrice ? Number(req.query.minPrice) : undefined;
   const maxPrice = req.query.maxPrice ? Number(req.query.maxPrice) : undefined;
 
-  // Validação: se minPrice for maior que maxPrice, lança erro para o errorHandler central
+  // Validação: se minPrice for maior que maxPrice, lança erro operacional para o middleware global
   if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
-    throw new Error("O preço mínimo não pode ser superior ao preço máximo!");
+    throw new AppError(
+      "O preço mínimo não pode ser superior ao preço máximo!",
+      400,
+    );
   }
 
   // 2. Paginação defensiva (padrão: página 1, limite 5; limite máximo de segurança: 20)
