@@ -225,10 +225,10 @@ Para cada cenário, regista:
 
 ## Critérios de conclusão
 
-- [ ] Exercícios 01–05: fundamentos.
-- [ ] Exercícios 06–10: aplicação.
-- [ ] Exercícios 11–13: aprofundamento.
-- [ ] Exercícios 14–15: desafios realistas.
-- [ ] Código testado e comportamento dos erros compreendido.
+- [x] Exercícios 01–05: fundamentos.
+- [x] Exercícios 06–10: aplicação.
+- [x] Exercícios 11–13: aprofundamento.
+- [x] Exercícios 14–15: desafios realistas.
+- [x] Código testado e comportamento dos erros compreendido.
 
 **Regra de trabalho:** primeiro apresenta a tua tentativa. A solução será analisada, corrigida e explicada antes de passarmos ao exercício seguinte.
