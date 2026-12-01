@@ -7,6 +7,7 @@ export interface Lesson {
 }
 
 export interface CreateLssonDTO {
+  courseId: string;
   title: string;
   durationMinutes: number;
 }

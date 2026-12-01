@@ -1,0 +1,28 @@
+import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
+import { ILessonRepository } from "../interfaces/essons.repository.interface.js";
+
+export class InMemoryLessonRepository implements ILessonRepository {
+  private lessons: Lesson[] = [];
+
+  findAllByCourse(courseId: string): Lesson[] {
+    return this.lessons.filter((l) => l.courseId === courseId);
+  }
+
+  findByTitleInCourse(courseId: string, title: string): Lesson | undefined {
+    return this.lessons.find(
+      (l) => l.courseId === courseId && l.title === title,
+    );
+  }
+
+  create(data: CreateLssonDTO): Lesson {
+    const lesson: Lesson = {
+      id: crypto.randomUUID(),
+      ...data,
+      createdAt: new Date(),
+    };
+
+    this.lessons.push(lesson);
+
+    return lesson;
+  }
+}

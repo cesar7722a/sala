@@ -73,23 +73,23 @@ import type { Lesson, CreateLessonDTO } from "../../types/lesson.types.js";
 
 export interface ILessonsRepository {
   findAllByCourse(courseId: string): Lesson[];
- import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
-
-export interface ILessonRepository {
-  findAllByCourse(courseId: string): Lesson[];
-  findByTitleInCourse(courseId: string, title: string): Lesson | undefined;
-  create(data: CreateLssonDTO): Lesson;
-}
+  // Continua os outros dois métodos...
 }
 ```
 
 **A tua solução:**
 
 ```typescript
-// Escreve aqui a tua solução
+import { CreateLssonDTO, Lesson } from "../../types/lesson.types";
+
+export interface ILessonRepository {
+  findAllByCourse(courseId: string): Lesson[];
+  findByTitleInCourse(courseId: string, title: string): Lesson | undefined;
+  create(data: CreateLssonDTO): Lesson;
+}
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
