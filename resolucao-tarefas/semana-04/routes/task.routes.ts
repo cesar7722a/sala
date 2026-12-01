@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { getTaskById } from "../controllers/task.controller";
+import { getTaskById, getTaskByName } from "../controllers/task.controller";
 
 const taskRouter = Router();
 
+taskRouter.get("/", getTaskByName);
 taskRouter.get("/:id", getTaskById);
 
 export default taskRouter;
