@@ -1,13 +1,8 @@
 import { Router } from "express";
-import { InMemoryCoursesRepository } from "../repositories/in-memory/courses.repository.js";
-import { CoursesService } from "../services/courses.service.js";
-import { CoursesController } from "../controllers/courses.controller.js";
 import { adminGuard } from "../middlewares/adminGuard.js";
+import { makeCoursesController } from "../repositories/factories/courses.factory.js";
 
-const coursesRepository = new InMemoryCoursesRepository();
-const coursesService = new CoursesService(coursesRepository);
-const coursesController = new CoursesController(coursesService);
-
+const coursesController = makeCoursesController();
 const coursesRouter = Router();
 
 coursesRouter.get("/featured", coursesController.featured);
