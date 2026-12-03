@@ -6,7 +6,6 @@ export class LessonService {
 
   createLesson(data: CreateLessonDTO): Lesson {
     const newLesson = this.lessonsRepository.create(data);
-
     return newLesson;
   }
 }
