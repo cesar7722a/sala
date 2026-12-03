@@ -4,22 +4,24 @@ import { LessonService } from "../service/lesson.service.js";
 export class LessonsController {
   constructor(private readonly lessonsService: LessonService) {}
 
-  create = (req: Request<{ courseId: string }>, res: Response) => {
+  create = async (
+    req: Request<{ courseId: string }>,
+    res: Response,
+    next: NextFunction,
+  ) => {
     try {
       const { title, durationMinutes } = req.body;
-      const courseId: string = req.params.courseId;
+      const courseId = req.params.courseId;
 
-      const newLesson = this.lessonsService.createLesson({
+      const newLesson = await this.lessonsService.createLesson({
         title,
         courseId,
         durationMinutes,
       });
+
       res.status(201).json({ sucesso: true, newLesson });
     } catch (error) {
-      return res.status(500).json({
-        sucesso: false,
-        error,
-      });
+      next(error);
     }
   };
 }

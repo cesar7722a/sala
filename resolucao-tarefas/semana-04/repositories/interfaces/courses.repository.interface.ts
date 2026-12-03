@@ -7,5 +7,5 @@ export interface ICourseRepository {
     limit: number,
   ): Promise<PaginatedResult<Courses>>;
 
-  findCourseById(courseId: string): Courses | undefined;
+  findCourseById(courseId: string): Promise<Courses | undefined>;
 }
