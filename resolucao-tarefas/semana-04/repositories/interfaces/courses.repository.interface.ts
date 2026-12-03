@@ -2,8 +2,10 @@ import { Courses } from "../../types/courses.types";
 import { PaginatedResult } from "../../types/paginated.types";
 
 export interface ICourseRepository {
-  findCOursesWithPaginatio(
-    page: string,
+  findCoursesWithPagination(
+    page: number,
     limit: number,
-  ): PaginatedResult<Courses>;
+  ): Promise<PaginatedResult<Courses>>;
+
+  findCourseById(courseId: string): Courses | undefined;
 }
