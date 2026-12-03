@@ -1,0 +1,58 @@
+import { NextFunction, Request, Response } from "express";
+import { CoursesService } from "../service/courses.service";
+import { time } from "node:console";
+
+export class CoursesController {
+  constructor(private readonly coursesService: CoursesService) {}
+
+  findAllCourses = async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const allCourses = await this.coursesService.allCourses();
+      res.status(200).json(allCourses);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  findCourseById = async (
+    req: Request<{ id: string }>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const { id } = req.params;
+
+      const course = await this.coursesService.findCourseById(id);
+
+      res.status(200).json({
+        sucesso: true,
+        course,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  findCoursesWithPagination = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const { page, limit } = req.body;
+
+      const coursesWithPaginatio =
+        await this.coursesService.getCoursesWithPagination(
+          Number(page),
+          Number(limit),
+        );
+
+      res.status(200).json({
+        sucesso: true,
+        coursesWithPaginatio,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+}

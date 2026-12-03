@@ -3,3 +3,7 @@ export interface Courses {
   id: string;
   createdAt: Date;
 }
+
+export interface CourseSDTO {
+  title: string;
+}

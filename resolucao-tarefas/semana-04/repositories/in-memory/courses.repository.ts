@@ -42,7 +42,12 @@ export class InMemoryCoursesRepository implements ICourseRepository {
       data,
     };
   }
+
   async findCourseById(courseId: string): Promise<Courses | undefined> {
     return this.courses.find((e) => e.id === courseId);
+  }
+
+  async findAll(): Promise<Courses[]> {
+    return [...this.courses];
   }
 }

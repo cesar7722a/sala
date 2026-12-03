@@ -8,4 +8,6 @@ export interface ICourseRepository {
   ): Promise<PaginatedResult<Courses>>;
 
   findCourseById(courseId: string): Promise<Courses | undefined>;
+
+  findAll(): Promise<Courses[]>;
 }

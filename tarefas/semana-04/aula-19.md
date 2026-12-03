@@ -479,7 +479,7 @@ export class LessonService {
 }
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -492,10 +492,10 @@ export class LessonService {
 **A tua explicação:**
 
 ```text
-// Escreve aqui
+deve receber o `[...this.items]` ai estaremos a proteger os dados do repository e o service nao vaiter como o motificar ai so restaremos a passar um copia ao service e se acontecer qualquer coisa o array inMemory nao vai sofrer
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
