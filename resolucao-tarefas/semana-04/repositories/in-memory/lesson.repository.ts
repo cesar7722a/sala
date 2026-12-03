@@ -1,4 +1,3 @@
-import { ConflictError } from "../../errors/conflict-error.js";
 import { CreateLessonDTO, Lesson } from "../../types/lesson.types";
 import { ILessonRepository } from "../interfaces/lessons.repository.interface.js";
 

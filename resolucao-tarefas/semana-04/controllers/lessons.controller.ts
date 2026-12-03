@@ -1,5 +1,5 @@
-import { Request, Response } from "express";
-import { LessonService } from "../service/lesson.service";
+import { NextFunction, Request, Response } from "express";
+import { LessonService } from "../service/lesson.service.js";
 
 export class LessonsController {
   constructor(private readonly lessonsService: LessonService) {}

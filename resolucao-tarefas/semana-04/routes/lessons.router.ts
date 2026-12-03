@@ -10,3 +10,5 @@ const lessonsController = new LessonsController(LessonsService);
 const lessonsRouter = Router();
 
 lessonsRouter.post("/courses/:courseId/lessons", lessonsController.create);
+
+export default lessonsRouter;

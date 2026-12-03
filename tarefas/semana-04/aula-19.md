@@ -400,10 +400,21 @@ lessonsRouter.post("/courses/:courseId/lessons", lessonsController.create);
 **A tua solução:**
 
 ```typescript
-// Escreve aqui a tua solução
+import { Router } from "express";
+import { InMemoryLessonRepository } from "../repositories/in-memory/lesson.repository";
+import { LessonService } from "../service/lesson.service";
+import { LessonsController } from "../controllers/lessons.controller";
+
+const LessonsRepository = new InMemoryLessonRepository();
+const LessonsService = new LessonService(LessonsRepository);
+const lessonsController = new LessonsController(LessonsService);
+
+const lessonsRouter = Router();
+
+lessonsRouter.post("/courses/:courseId/lessons", lessonsController.create);
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -416,10 +427,10 @@ lessonsRouter.post("/courses/:courseId/lessons", lessonsController.create);
 **A tua explicação:**
 
 ```text
-// Escreve aqui a explicação técnica
+porque em javascript quando usamos uma arrow function ele pelo o this do contexto da class onde foi criada e quando usamos uma function tradicionar ele tentar criar o seu proprio contexto por esse motivo ele da undefined
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 

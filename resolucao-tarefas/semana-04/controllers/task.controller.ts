@@ -2,8 +2,8 @@ import { NextFunction, Request, Response } from "express";
 import { NotFoundError } from "../errors/not-found-error";
 import { ConflictError } from "../errors/conflict-error";
 import { UnauthorizedError } from "../errors/unauthorized-error";
-import { BadRquestErro } from "../errors/bad-request-error";
 import { ForbiddenError } from "../errors/forbiddent-error";
+import { BadRequestError } from "../errors/bad-request-error";
 
 const taksAll = [
   { name: "asd", id: 1 },
@@ -57,7 +57,7 @@ export function createTask(req: Request, res: Response, next: NextFunction) {
     const { name } = req.body;
 
     if (typeof name !== "string" || name.trim() === "") {
-      throw new BadRquestErro("campos em falta para criar um curso");
+      throw new BadRequestError("campos em falta para criar um curso");
     }
 
     const taskByName = taksAll.find(
