@@ -50,4 +50,8 @@ export class InMemoryCoursesRepository implements ICourseRepository {
   async findAll(): Promise<Courses[]> {
     return [...this.courses];
   }
+
+  async deleteCourses(id: string): Promise<void> {
+    this.courses = this.courses.filter((course) => course.id !== id);
+  }
 }

@@ -10,4 +10,6 @@ export interface ICourseRepository {
   findCourseById(courseId: string): Promise<Courses | undefined>;
 
   findAll(): Promise<Courses[]>;
+
+  deleteCourses(id: string): Promise<void>;
 }

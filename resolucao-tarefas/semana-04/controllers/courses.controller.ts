@@ -1,6 +1,5 @@
 import { NextFunction, Request, Response } from "express";
 import { CoursesService } from "../service/courses.service";
-import { time } from "node:console";
 
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
@@ -51,6 +50,21 @@ export class CoursesController {
         sucesso: true,
         coursesWithPaginatio,
       });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  delete = async (
+    req: Request<{ id: string }>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const { id: courseId } = req.params;
+      await this.coursesService.deleteCourses(courseId);
+
+      res.status(204).send();
     } catch (error) {
       next(error);
     }

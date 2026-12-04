@@ -1,10 +1,15 @@
+import { ConflictError } from "../errors/conflict-error";
 import { NotFoundError } from "../errors/not-found-error";
 import { ICourseRepository } from "../repositories/interfaces/courses.repository.interface";
+import { ILessonRepository } from "../repositories/interfaces/lessons.repository.interface";
 import { Courses } from "../types/courses.types";
 import { PaginatedResult } from "../types/paginated.types";
 
 export class CoursesService {
-  constructor(private readonly coursesRepository: ICourseRepository) {}
+  constructor(
+    private readonly coursesRepository: ICourseRepository,
+    private readonly lessonsRepository: ILessonRepository,
+  ) {}
 
   async allCourses() {
     return await this.coursesRepository.findAll();
@@ -25,5 +30,18 @@ export class CoursesService {
     }
 
     return oneCourse;
+  }
+
+  async deleteCourses(courseId: string) {
+    const exitLessons =
+      await this.lessonsRepository.findAllLessonsByCourse(courseId);
+
+    if (exitLessons.length > 0) {
+      throw new ConflictError(
+        "Não é possível eliminar um curso que possui aulas publicadas.",
+      );
+    }
+
+    await this.coursesRepository.deleteCourses(courseId);
   }
 }
