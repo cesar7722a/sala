@@ -1,6 +1,7 @@
-import { Student } from "../../types/students.types";
+import { Student, StudentDTO } from "../../types/students.types.js";
+import { IStudentsRepository } from "../interfaces/students.repository.interface.js";
 
-export class StudentRespository {
+export class InMemoryStudentRespository implements IStudentsRepository {
   private students: Student[] = [
     {
       id: "student-001",
@@ -33,4 +34,25 @@ export class StudentRespository {
       createdAt: new Date("2026-01-25"),
     },
   ];
+
+  async createStudent(data: StudentDTO): Promise<Student> {
+    const student = {
+      id: crypto.randomUUID(),
+      name: data.name,
+      email: data.email,
+      createdAt: new Date(),
+    };
+
+    this.students.push(student);
+
+    return student;
+  }
+
+  async findAllStdents(): Promise<Student[]> {
+    return this.students;
+  }
+
+  async findStudentById(studentId: string): Promise<Student | undefined> {
+    return this.students.find((e) => e.id === studentId);
+  }
 }
