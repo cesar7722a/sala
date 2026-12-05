@@ -508,10 +508,43 @@ deve receber o `[...this.items]` ai estaremos a proteger os dados do repository 
 **A tua solução:**
 
 ```typescript
-// Escreve aqui a tua solução
+  delete = async (
+    req: Request<{ id: string }>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const { id: courseId } = req.params;
+      await this.coursesService.deleteCourses(courseId);
+
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+  };
+async findAllLessonsByCourse(coursesId: string): Promise<Lesson[]> {
+    const allLesson = this.lessons.filter(
+      (lesson) => lesson.courseId === coursesId,
+    );
+
+    return allLesson;
+  }
+
+  async deleteCourses(courseId: string) {
+    const exitLessons =
+      await this.lessonsRepository.findAllLessonsByCourse(courseId);
+
+    if (exitLessons.length > 0) {
+      throw new ConflictError(
+        "Não é possível eliminar um curso que possui aulas publicadas.",
+      );
+    }
+
+    await this.coursesRepository.deleteCourses(courseId);
+  }
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
