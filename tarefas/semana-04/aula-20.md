@@ -36,7 +36,7 @@ function ensureJsonFile(filePath: string): void {
 }
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -52,7 +52,7 @@ function ensureJsonFile(filePath: string): void {
 // Escreve aqui a tua solução
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -70,7 +70,7 @@ export class FileStorageLessonRepository implements ILessonRepository {
 }
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
