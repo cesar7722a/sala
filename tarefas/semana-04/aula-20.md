@@ -163,7 +163,7 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Quando fazes `JSON.parse` de um ficheiro JSON, o campo `createdAt` volta como `string` em vez de `Date`. Ajusta o método de leitura do `FileStorage` para reconstruir `createdAt: new Date(item.createdAt)`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
