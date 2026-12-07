@@ -104,7 +104,7 @@ export class CoursesService {
 
 **Enunciado:** No teu `test-service.ts`, troca apenas a linha `const repo = new InMemoryLessonRepository()` por `const repo = new FileStorageLessonRepository()` e executa o script duas vezes seguidas. Observa que na segunda execução a aula já persiste no ficheiro!
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -129,7 +129,7 @@ export function makeLessonService(): LessonService {
 }
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
