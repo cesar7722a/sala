@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { ILessonRepository } from "../semana-04/repositories/interfaces/lessons.repository.interface";
-import { CreateLessonDTO, Lesson } from "../semana-04/types/lesson.types";
+import { ILessonRepository } from "../repositories/interfaces/lessons.repository.interface";
+import { CreateLessonDTO, Lesson } from "../types/lesson.types";
 
 export class FileStorageLessonRepository implements ILessonRepository {
   private readonly filePath: string;
