@@ -1,0 +1,30 @@
+[
+  {
+    "id": "67dbfb56-0c54-4486-9722-711e2cea72ea",
+    "title": "JavaScript-1796683976813",
+    "courseId": "qwwwew",
+    "durationMinutes": 12,
+    "createdAt": "2026-12-07T22:52:56.814Z"
+  },
+  {
+    "id": "df11ab3a-e61e-479b-bddb-d5231d7d998a",
+    "title": "JavaScript-1796683976815",
+    "courseId": "qwwwew",
+    "durationMinutes": 12,
+    "createdAt": "2026-12-07T22:52:56.816Z"
+  },
+  {
+    "id": "a474a3f6-c756-479c-b333-8f432096c751",
+    "title": "JavaScript-1796683995031",
+    "courseId": "qwwwew",
+    "durationMinutes": 12,
+    "createdAt": "2026-12-07T22:53:15.032Z"
+  },
+  {
+    "id": "0c67d805-79a4-462b-8065-e162980034d9",
+    "title": "JavaScript-1796683995034",
+    "courseId": "qwwwew",
+    "durationMinutes": 12,
+    "createdAt": "2026-12-07T22:53:15.034Z"
+  }
+]

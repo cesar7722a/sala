@@ -1,10 +1,11 @@
 import { ConflictError } from "./errors/conflict-error";
+import { FileStorageLessonRepository } from "./file/lesson.file.repository";
 import { InMemoryCoursesRepository } from "./repositories/in-memory/courses.repository";
 import { InMemoryLessonRepository } from "./repositories/in-memory/lesson.repository";
 import { LessonService } from "./service/lesson.service";
 
 async function testService() {
-  const repo = new InMemoryLessonRepository();
+  const repo = new FileStorageLessonRepository();
   const course = new InMemoryCoursesRepository();
   const service = new LessonService(repo, course);
 
