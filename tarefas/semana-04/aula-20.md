@@ -24,6 +24,7 @@
 **Enunciado:** Cria uma função `ensureJsonFile(filePath: string)` que verifica com `fs.existsSync` se o ficheiro existe. Se não existir, cria a pasta pai (`fs.mkdirSync(..., { recursive: true })`) e escreve `"[]"` dentro do ficheiro.
 
 **Dica de arranque:**
+
 ```typescript
 import fs from "node:fs";
 import path from "node:path";
@@ -34,6 +35,7 @@ function ensureJsonFile(filePath: string): void {
   // Verifica e cria o ficheiro...
 }
 ```
+
 - [ ] Concluído
 
 ---
@@ -45,9 +47,11 @@ function ensureJsonFile(filePath: string): void {
 **Enunciado:** Implementa dois métodos privados `readData<T>(filePath: string): T[]` e `writeData<T>(filePath: string, data: T[]): void` usando `JSON.parse` e `JSON.stringify(data, null, 2)`.
 
 **A tua solução:**
+
 ```typescript
 // Escreve aqui a tua solução
 ```
+
 - [ ] Concluído
 
 ---
@@ -59,11 +63,13 @@ function ensureJsonFile(filePath: string): void {
 **Enunciado:** Cria `FileStorageLessonRepository implements ILessonRepository` que lê e grava em `data/lessons.json`. Garante que **não há nenhuma validação de negócio** (`ConflictError`, etc.) dentro do repositório!
 
 **Dica de arranque:**
+
 ```typescript
 export class FileStorageLessonRepository implements ILessonRepository {
   // Apenas lê, filtra, grava e devolve
 }
 ```
+
 - [ ] Concluído
 
 ---
@@ -73,6 +79,7 @@ export class FileStorageLessonRepository implements ILessonRepository {
 **Objectivo:** Reconhecer violações de DIP na revisão de código.
 
 **Enunciado:** Explica por que razão o código abaixo viola o Princípio da Inversão de Dependências (DIP):
+
 ```typescript
 import { InMemoryCoursesRepository } from "../repositories/in-memory/courses.repository.js";
 
@@ -80,11 +87,14 @@ export class CoursesService {
   private repo = new InMemoryCoursesRepository();
 }
 ```
+
 **A tua resposta:**
+
 ```text
-// Escreve aqui a tua análise
+// porque o VoursesService está a depender dirrectamente de um arquivo de persistencia e não de abstração ou seja não está a cumprir com o princio DIP que os modulos de alto nivel para pode depender dos modulos de baixo nivel
 ```
-- [ ] Concluído
+
+- [x] Concluído
 
 ---
 
@@ -93,6 +103,7 @@ export class CoursesService {
 **Objectivo:** Provar o polimorfismo de contratos.
 
 **Enunciado:** No teu `test-service.ts`, troca apenas a linha `const repo = new InMemoryLessonRepository()` por `const repo = new FileStorageLessonRepository()` e executa o script duas vezes seguidas. Observa que na segunda execução a aula já persiste no ficheiro!
+
 - [ ] Concluído
 
 ---
@@ -106,6 +117,7 @@ export class CoursesService {
 **Enunciado:** Cria `factories/lesson.factory.ts` com a função `makeLessonService(): LessonService` que lê `process.env.STORAGE_TYPE` (`"file"` ou `"memory"`).
 
 **Dica de arranque:**
+
 ```typescript
 export function makeLessonService(): LessonService {
   const storage = process.env.STORAGE_TYPE ?? "memory";
@@ -116,6 +128,7 @@ export function makeLessonService(): LessonService {
   return new LessonService(repo);
 }
 ```
+
 - [ ] Concluído
 
 ---
@@ -125,9 +138,11 @@ export function makeLessonService(): LessonService {
 **Objectivo:** Mudar o comportamento da aplicação sem editar código.
 
 **Enunciado:** Executa o script chamando a Factory com:
+
 1. `STORAGE_TYPE=memory npx tsx ...`
 2. `STORAGE_TYPE=file npx tsx ...`
-Regista no bloco abaixo qual repositório foi usado em cada caso.
+   Regista no bloco abaixo qual repositório foi usado em cada caso.
+
 - [ ] Concluído
 
 ---
@@ -137,6 +152,7 @@ Regista no bloco abaixo qual repositório foi usado em cada caso.
 **Objectivo:** Simplificar o ficheiro de rotas ao máximo.
 
 **Enunciado:** Expande a Factory para devolver um `LessonsController` já montado com o `LessonService` e o repositório escolhido por ambiente.
+
 - [ ] Concluído
 
 ---
@@ -146,6 +162,7 @@ Regista no bloco abaixo qual repositório foi usado em cada caso.
 **Objectivo:** Lidar com um detalhe real da serialização JSON.
 
 **Enunciado:** Quando fazes `JSON.parse` de um ficheiro JSON, o campo `createdAt` volta como `string` em vez de `Date`. Ajusta o método de leitura do `FileStorage` para reconstruir `createdAt: new Date(item.createdAt)`.
+
 - [ ] Concluído
 
 ---
@@ -155,6 +172,7 @@ Regista no bloco abaixo qual repositório foi usado em cada caso.
 **Objectivo:** Prevenir erros silenciosos de configuração.
 
 **Enunciado:** Na tua Factory, se alguém passar `STORAGE_TYPE=mongodb` (um valor não suportado), lança um `Error` claro no arranque em vez de cair silenciosamente em memória.
+
 - [ ] Concluído
 
 ---
@@ -166,6 +184,7 @@ Regista no bloco abaixo qual repositório foi usado em cada caso.
 **Objectivo:** Perceber por que o DIP torna os testes unitários ultra rápidos.
 
 **Enunciado:** Cria um `MockLessonRepository` que devolve sempre uma aula fixa pré-definida para testar o comportamento de `ConflictError` do `LessonService` sem tocar em arrays dinâmicos nem em disco.
+
 - [ ] Concluído
 
 ---
@@ -175,6 +194,7 @@ Regista no bloco abaixo qual repositório foi usado em cada caso.
 **Objectivo:** Replicar o padrão DIP num segundo domínio da Plataforma de Vídeo-Aulas.
 
 **Enunciado:** Cria `FileStorageEnrollmentsRepository` implementando `IEnrollmentsRepository` e uma Factory `makeEnrollmentsController()`.
+
 - [ ] Concluído
 
 ---
@@ -184,10 +204,11 @@ Regista no bloco abaixo qual repositório foi usado em cada caso.
 **Objectivo:** Garantir independência total entre módulos.
 
 **Enunciado:** Confirma nos teus ficheiros de `Service`:
+
 - Algum Service importa `express`?
 - Algum Service importa `node:fs`?
 - Algum Repository importa `AppError` ou `ConflictError`?
-Documenta aqui os resultados da tua auditoria.
+  Documenta aqui os resultados da tua auditoria.
 - [ ] Concluído
 
 ---
@@ -199,6 +220,7 @@ Documenta aqui os resultados da tua auditoria.
 **Objectivo:** Simular comportamento de base de dados numa API Express completa.
 
 **Enunciado:** Arranca a API de tarefas com `STORAGE_TYPE=file`, cria 2 aulas via `POST`, encerra o servidor com `Ctrl+C`, arranca de novo e lista as aulas com `GET`. Confirma que os dados sobreviveram ao reinício.
+
 - [ ] Concluído
 
 ---
@@ -208,4 +230,5 @@ Documenta aqui os resultados da tua auditoria.
 **Objectivo:** Ligar o DIP ao próximo módulo do roadmap.
 
 **Enunciado:** Escreve um parágrafo explicando como, na Semana 05, vais criar `PrismaCoursesRepository implements ICoursesRepository` e apenas adicioná-lo como opção na Factory, mantendo o `CoursesService` e o `CoursesController` intactos.
+
 - [ ] Concluído
