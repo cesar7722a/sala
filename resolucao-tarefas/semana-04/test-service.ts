@@ -1,10 +1,12 @@
 import { ConflictError } from "./errors/conflict-error";
+import { InMemoryCoursesRepository } from "./repositories/in-memory/courses.repository";
 import { InMemoryLessonRepository } from "./repositories/in-memory/lesson.repository";
 import { LessonService } from "./service/lesson.service";
 
 async function testService() {
   const repo = new InMemoryLessonRepository();
-  const service = new LessonService(repo);
+  const course = new InMemoryCoursesRepository();
+  const service = new LessonService(repo, course);
 
   // Primeira criação
   const newLesson = await service.createLesson({
