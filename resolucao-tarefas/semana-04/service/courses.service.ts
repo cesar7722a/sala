@@ -2,7 +2,7 @@ import { ConflictError } from "../errors/conflict-error";
 import { NotFoundError } from "../errors/not-found-error";
 import { ICourseRepository } from "../repositories/interfaces/courses.repository.interface";
 import { ILessonRepository } from "../repositories/interfaces/lessons.repository.interface";
-import { Courses } from "../types/courses.types";
+import { CourseDTO, Courses } from "../types/courses.types";
 import { PaginatedResult } from "../types/paginated.types";
 
 export class CoursesService {
@@ -10,6 +10,11 @@ export class CoursesService {
     private readonly coursesRepository: ICourseRepository,
     private readonly lessonsRepository: ILessonRepository,
   ) {}
+
+  async create(data: CourseDTO): Promise<Courses> {
+    const courses = await this.coursesRepository.create(data);
+    return courses;
+  }
 
   async allCourses() {
     return await this.coursesRepository.findAll();
@@ -19,7 +24,7 @@ export class CoursesService {
     page: number,
     limit: number,
   ): Promise<PaginatedResult<Courses>> {
-    return await this.getCoursesWithPagination(page, limit);
+    return await this.coursesRepository.findCoursesWithPagination(page, limit);
   }
 
   async findCourseById(id: string): Promise<Courses | undefined> {

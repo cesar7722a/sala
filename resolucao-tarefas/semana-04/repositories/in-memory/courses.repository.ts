@@ -1,4 +1,4 @@
-import { Courses } from "../../types/courses.types";
+import { CourseDTO, Courses } from "../../types/courses.types";
 import { PaginatedResult } from "../../types/paginated.types";
 import { ICourseRepository } from "../interfaces/courses.repository.interface";
 
@@ -25,6 +25,17 @@ export class InMemoryCoursesRepository implements ICourseRepository {
       createdAt: new Date("2026-04-05"),
     },
   ];
+
+  async create(data: CourseDTO): Promise<Courses> {
+    const course: Courses = {
+      id: crypto.randomUUID(),
+      title: data.title,
+      createdAt: new Date(),
+    };
+
+    this.courses.push(course);
+    return course;
+  }
 
   async findCoursesWithPagination(
     page: number,

@@ -17,7 +17,7 @@
     "video:ingest": "tsx src/video-ingestion.ts",
     "course:video": "tsx src/course-video-service.ts",
     "server": "tsx watch src/server.ts",
-    "tarefa": "tsx watch resolucao-tarefas/semana-04/test-service.ts"
+    "tarefa": "tsx watch resolucao-tarefas/semana-04/tarefa-18"
   },
   "keywords": [],
   "author": "",
@@ -30,6 +30,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.3.0"
   }
 }

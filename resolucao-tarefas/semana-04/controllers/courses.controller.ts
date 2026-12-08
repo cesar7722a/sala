@@ -4,6 +4,16 @@ import { CoursesService } from "../service/courses.service";
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
 
+  createCourses = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const course = await this.coursesService.create(req.body);
+
+      res.status(201).json({ sucesso: true, course });
+    } catch (error) {
+      next(error);
+    }
+  };
+
   findAllCourses = async (_req: Request, res: Response, next: NextFunction) => {
     try {
       const allCourses = await this.coursesService.allCourses();

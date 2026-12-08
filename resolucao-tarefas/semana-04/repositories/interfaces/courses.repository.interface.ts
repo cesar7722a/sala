@@ -1,7 +1,9 @@
-import { Courses } from "../../types/courses.types";
+import { CourseDTO, Courses } from "../../types/courses.types";
 import { PaginatedResult } from "../../types/paginated.types";
 
 export interface ICourseRepository {
+  create(data: CourseDTO): Promise<Courses>;
+
   findCoursesWithPagination(
     page: number,
     limit: number,

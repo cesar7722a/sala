@@ -4,6 +4,6 @@ export interface Courses {
   createdAt: Date;
 }
 
-export interface CourseSDTO {
+export interface CourseDTO {
   title: string;
 }
