@@ -139,11 +139,12 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Executa o script chamando a Factory com:
 
-1. `STORAGE_TYPE=memory npx tsx ...`
+1. `STORAGE_TYPE=memory npx tsx resolucao-tarefas/semana-04/factories/lesson.factory.ts`
 2. `STORAGE_TYPE=file npx tsx ...`
    Regista no bloco abaixo qual repositório foi usado em cada caso.
+   executei os camandos não teve erro mais também não foi mostrado nada no terminal
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
