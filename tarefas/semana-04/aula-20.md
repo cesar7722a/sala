@@ -210,9 +210,9 @@ export function makeLessonService(): LessonService {
 - Algum Service importa `node:fs`?
 - Algum Repository importa `AppError` ou `ConflictError`?
   Documenta aqui os resultados da tua auditoria.
-- [ ] Concluído
+- [x] Concluído
 
----
+## a separacao esta bem feita o service trata somente da regra de negocio e lanca o erro para o controller para depois estrutura e encaminhar o middleware de erro global e o repositorir implementa os contratos e nao tem nada de express o controller o unico que conhece o express.
 
 # 🏆 Nível 4 — Desafios Realistas (14–15)
 
