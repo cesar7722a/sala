@@ -196,7 +196,7 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Cria `FileStorageEnrollmentsRepository` implementando `IEnrollmentsRepository` e uma Factory `makeEnrollmentsController()`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
