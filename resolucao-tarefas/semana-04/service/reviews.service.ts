@@ -15,18 +15,21 @@ export class ReviewsService {
     if (data.rating < 1 || data.rating > 5)
       throw new BadRequestError("o rating deve ser mair que 1 e menor que 5");
 
-    const exiteCourse = this.coursesRepository.findCourseById(data.courseId);
-
-    if (!exiteCourse) throw new NotFoundError("nao exite um curso com esse ID");
-
-    const studentIncoursesReview = this.reviewRepository.findByStudentAndCourse(
-      data.studentId,
+    const exiteCourse = await this.coursesRepository.findCourseById(
       data.courseId,
     );
 
-    if (!studentIncoursesReview)
+    if (!exiteCourse) throw new NotFoundError("nao exite um curso com esse ID");
+
+    const studentIncoursesReview =
+      await this.reviewRepository.findByStudentAndCourse(
+        data.studentId,
+        data.courseId,
+      );
+
+    if (studentIncoursesReview)
       throw new ConflictError("ja exite a avalicao deste estudante");
 
-    return this.reviewRepository.create(data);
+    return await this.reviewRepository.create(data);
   }
 }
