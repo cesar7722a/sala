@@ -139,11 +139,19 @@ Dominar o desacoplamento de alto nível entre módulos de alto nível (domínio)
 3. Demonstrar a troca de repositório sem tocar no código de `CreateTaskService`.
 
 ### Critérios de Avaliação
-- [ ] `CreateTaskService` depende exclusivamente da abstracção `ITasksRepository`.
-- [ ] Mudança de persistência ocorre perfeitamente por configuração externa.
+- [x] `CoursesService` depende exclusivamente da abstracção `ICoursesRepository`.
+- [x] Mudança de persistência ocorre perfeitamente por configuração externa (`STORAGE_TYPE`).
 
 ### Espaço para Solução e Observações
 ```typescript
-// Cola a tua solução aqui
+// Implementado em src/ e consolidado em resolucao-tarefas/semana-04/:
+// - src/repositories/file/courses.file.repository.ts (FileStorageCoursesRepository)
+// - src/repositories/factories/courses.factory.ts (makeCoursesController)
+// - src/routes/courses.routes.ts (consome makeCoursesController sem acoplamento)
+// - resolucao-tarefas/semana-04/factories/{courses,enrollments,lesson}.factory.ts
+// - resolucao-tarefas/semana-04/file/{courses,enrollments,lesson}.file.repository.ts
 ```
 **Observações e Aprendizados:**
+1. **Inversão de Dependência (DIP):** O `CoursesService` não foi alterado nem numa única linha ao passar de memória para ficheiro JSON, porque depende apenas do contrato `ICoursesRepository`.
+2. **Padrão Factory:** Centraliza a leitura de `process.env.STORAGE_TYPE` e instancia as dependências com validação *Fail-Fast* para valores inválidos.
+3. **Serialização JSON:** Ao ler registos de um `.json`, campos de data voltam como `string`, sendo necessário reconstruir `new Date(item.createdAt)`.
