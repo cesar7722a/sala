@@ -4,8 +4,9 @@ import { InMemoryLessonRepository } from "../repositories/in-memory/lesson.repos
 import { InMemoryCoursesRepository } from "../repositories/in-memory/courses.repository.js";
 import { LessonService } from "../service/lesson.service.js";
 import { FileStorageLessonRepository } from "../file/lesson.file.repository.js";
+import { LessonsController } from "../controllers/lessons.controller.js";
 
-export function makeLessonService(): LessonService {
+export function makeLessonController(): LessonsController {
   const storageType = process.env.STORAGE_TYPE ?? "memory";
 
   if (storageType !== "memory" && storageType !== "file") {
@@ -21,5 +22,7 @@ export function makeLessonService(): LessonService {
 
   const coursesRepository = new InMemoryCoursesRepository();
 
-  return new LessonService(lessonRepository, coursesRepository);
+  const lessonService = new LessonService(lessonRepository, coursesRepository);
+
+  return new LessonsController(lessonService);
 }
