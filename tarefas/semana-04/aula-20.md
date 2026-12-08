@@ -222,7 +222,7 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Arranca a API de tarefas com `STORAGE_TYPE=file`, cria 2 aulas via `POST`, encerra o servidor com `Ctrl+C`, arranca de novo e lista as aulas com `GET`. Confirma que os dados sobreviveram ao reinício.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -232,4 +232,6 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Escreve um parágrafo explicando como, na Semana 05, vais criar `PrismaCoursesRepository implements ICoursesRepository` e apenas adicioná-lo como opção na Factory, mantendo o `CoursesService` e o `CoursesController` intactos.
 
-- [ ] Concluído
+na semana 05 vai bastrar criar o prismaRepository e como estamos a terbalhar com contratod(DIP) nao vai ser necessario alterar a estrutura do controller nem do service porque os dois arquivos nao conhecem o metodo de persistencia dos dados ou seja basta manter o principio do DIP que os mudulos de alto nivel para podem depender dos modulos de baixo nevel ams sim de abstracao e com isso nao vamos alterar os arquivos de alto nivel
+
+- [x] Concluído
