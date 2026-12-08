@@ -154,7 +154,7 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Expande a Factory para devolver um `LessonsController` já montado com o `LessonService` e o repositório escolhido por ambiente.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
