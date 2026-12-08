@@ -174,7 +174,7 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Na tua Factory, se alguém passar `STORAGE_TYPE=mongodb` (um valor não suportado), lança um `Error` claro no arranque em vez de cair silenciosamente em memória.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -186,7 +186,7 @@ export function makeLessonService(): LessonService {
 
 **Enunciado:** Cria um `MockLessonRepository` que devolve sempre uma aula fixa pré-definida para testar o comportamento de `ConflictError` do `LessonService` sem tocar em arrays dinâmicos nem em disco.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
