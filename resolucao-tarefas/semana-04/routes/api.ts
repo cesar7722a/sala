@@ -5,6 +5,7 @@ import lessonsRouter from "./lessons.router.js";
 import coursesRouter from "./courses.router.js";
 import enrollmentsRouter from "./enrollments.router.js";
 import studentsRouter from "./students.router.js";
+import reviewsRouter from "./reviews.router.js";
 
 const apiRouter = Router();
 
@@ -14,5 +15,6 @@ apiRouter.use(lessonsRouter);
 apiRouter.use("/courses", coursesRouter);
 apiRouter.use("/enrollments", enrollmentsRouter);
 apiRouter.use("/students", studentsRouter);
+apiRouter.use(reviewsRouter);
 
 export default apiRouter;
