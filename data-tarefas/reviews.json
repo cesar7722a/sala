@@ -6,5 +6,53 @@
     "rating": 2,
     "comment": "muito fixe",
     "createdAt": "2026-12-08T19:46:41.601Z"
+  },
+  {
+    "id": "1cb8c4f9-4437-4ce0-b4e2-30b78b89a1dd",
+    "courseId": "587914c9-12b3-4f71-9957-ba93596ddf7f",
+    "studentId": "students-002",
+    "rating": 4,
+    "comment": "muito fixe",
+    "createdAt": "2026-12-08T20:05:58.760Z"
+  },
+  {
+    "id": "ba3efc5c-8c03-4923-b8ac-0274a8aa49b1",
+    "courseId": "587914c9-12b3-4f71-9957-ba93596ddf7f",
+    "studentId": "students-003",
+    "rating": 4,
+    "comment": "muito fixe",
+    "createdAt": "2026-12-08T20:06:08.071Z"
+  },
+  {
+    "id": "e951d787-394c-40a7-b78c-cadbee2bc8d7",
+    "courseId": "587914c9-12b3-4f71-9957-ba93596ddf7f",
+    "studentId": "students-004",
+    "rating": 4,
+    "comment": "muito fixe",
+    "createdAt": "2026-12-08T20:06:14.199Z"
+  },
+  {
+    "id": "2c2eca28-1f08-40c8-aaa3-5a846faece01",
+    "courseId": "587914c9-12b3-4f71-9957-ba93596ddf7f",
+    "studentId": "students-005",
+    "rating": 4,
+    "comment": "muito fixe",
+    "createdAt": "2026-12-08T20:06:22.864Z"
+  },
+  {
+    "id": "b0d811be-691a-4200-b39f-9a9744053306",
+    "courseId": "587914c9-12b3-4f71-9957-ba93596ddf7f",
+    "studentId": "students-006",
+    "rating": 4,
+    "comment": "muito fixe",
+    "createdAt": "2026-12-08T20:06:28.166Z"
+  },
+  {
+    "id": "37abd9ae-af94-4643-a161-9bc314b9c17c",
+    "courseId": "587914c9-12b3-4f71-9957-ba93596ddf7f",
+    "studentId": "students-007",
+    "rating": 4,
+    "comment": "muito fixe",
+    "createdAt": "2026-12-08T20:06:34.306Z"
   }
 ]

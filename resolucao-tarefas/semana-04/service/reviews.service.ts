@@ -32,4 +32,8 @@ export class ReviewsService {
 
     return await this.reviewRepository.create(data);
   }
+
+  async findAllReviewsInCourses(coursesId: string) {
+    return await this.reviewRepository.findByCourse(coursesId);
+  }
 }

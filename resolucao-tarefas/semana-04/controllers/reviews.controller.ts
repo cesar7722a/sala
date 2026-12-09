@@ -20,4 +20,17 @@ export class ReviewsController {
       next(error);
     }
   };
+
+  findByCourses = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const courseId = String(req.params.courseId);
+
+      const allReviews =
+        await this.reviewsService.findAllReviewsInCourses(courseId);
+
+      res.status(200).json({ sucesso: true, allReviews });
+    } catch (error) {
+      next(error);
+    }
+  };
 }
