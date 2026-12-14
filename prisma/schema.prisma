@@ -31,7 +31,7 @@ model Course {
   price        Decimal    @db.Decimal(10, 2)
   instructorId String     @map("instructor_id")
   isPublished  Boolean    @default(false)
-  instructor   Instructor @relation(fields: [instructorId], references: [id])
+  instructor   Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
   lessons      Lesson[]
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @updatedAt @map("updated_at")
