@@ -21,6 +21,8 @@
 **Objectivo:** Configurar correctamente a ligação ao PostgreSQL.
 
 **Enunciado:** Escreve os blocos `generator client` e `datasource db` para PostgreSQL lendo a variável `DATABASE_URL` do `.env`. Explica para que serve o comando `npx prisma generate`.
+
+o comando serve para gerar o prisma cliente que é responsavel por permitir a facilitar a comounicação do codico com a base de dados.
 - [ ] Concluído
 
 ---
