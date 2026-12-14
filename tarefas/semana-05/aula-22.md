@@ -71,7 +71,7 @@ model Student {
 - `description` (texto opcional: `String?`)
 - `isPublished` (booleano com valor padrão `false`)
 - `price` (inteiro em cêntimos com valor padrão `0`)
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
