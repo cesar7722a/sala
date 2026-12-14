@@ -81,7 +81,7 @@ model Student {
 
 **Enunciado:** Cria um `enum CourseLevel` com os valores `BEGINNER`, `INTERMEDIATE`, `ADVANCED` e adiciona o campo `level CourseLevel @default(BEGINNER)` ao modelo `Course`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
