@@ -38,6 +38,7 @@ model Course {
   level    CourseLevel @default(BEGINNER)
   enrollments Enrollment[]
 
+  @@index([instructorId])
   @@map("courses")
 }
 

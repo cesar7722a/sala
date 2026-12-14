@@ -124,7 +124,9 @@ se utilizarmos o onDelete cascade quando eliminarmos um curso da lesson que faz 
 
 **Enunciado:** Na nossa Plataforma de Vídeo-Aulas filtramos frequentemente cursos por `instructorId` e `isPublished`. Adiciona um índice `@@index([instructorId])` no modelo `Course` e explica por que razão índices melhoram a leitura (`SELECT`).
 
-- [ ] Concluído
+Os índices (Indexes) melhoram a leitura (SELECT) porque permitem à base de dados encontrar os registos sem precisar de percorrer toda a tabela.
+
+- [x] Concluído
 
 ---
 
