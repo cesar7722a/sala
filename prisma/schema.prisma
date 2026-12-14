@@ -36,6 +36,7 @@ model Course {
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @updatedAt @map("updated_at")
   level    CourseLevel @default(BEGINNER)
+  enrollments Enrollment[]
 
   @@map("courses")
 }
@@ -60,6 +61,7 @@ model Student {
     email String @unique
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @default(now()) @map("updated_at")
+    enrollments Enrollment[]
 
     @@map("students")
 }
@@ -68,4 +70,16 @@ model VideoLesson {
     id String @id @default(uuid())
     durationMinutes Int @map("duration_minutes")
     @@map("video_lessons")
+}
+
+model Enrollment {
+  courseId   String
+  studentId  String
+  enrolledAt DateTime @default(now())
+
+  course  Course   @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+   student Student   @relation(fields: [studentId], references: [id], onDelete: Restrict)
+
+  @@id([courseId, studentId])
 }

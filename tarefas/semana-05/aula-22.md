@@ -102,8 +102,9 @@ model Student {
 **Objectivo:** Compreender acções referenciais ao eliminar registos pai.
 
 **Enunciado:** Configura a relação entre `Course` e `Lesson` com `onDelete: Cascade`. Explica o que acontece na base de dados se eliminares um curso que tinha 10 aulas associadas.
+se utilizarmos o onDelete cascade quando eliminarmos um curso da lesson que faz parte do mesmo course sera eliminados juntos com o courses
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -113,7 +114,7 @@ model Student {
 
 **Enunciado:** Em vez de uma relação implícita, cria o modelo intermediário `Enrollment` ligando `Student` e `Course`, garantindo com `@@unique([studentId, courseId])` que o mesmo aluno não se pode inscrever duas vezes no mesmo curso!
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
