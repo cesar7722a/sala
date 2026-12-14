@@ -23,7 +23,8 @@
 **Enunciado:** Escreve os blocos `generator client` e `datasource db` para PostgreSQL lendo a variável `DATABASE_URL` do `.env`. Explica para que serve o comando `npx prisma generate`.
 
 o comando serve para gerar o prisma cliente que é responsavel por permitir a facilitar a comounicação do codico com a base de dados.
-- [ ] Concluído
+
+- [x] Concluído
 
 ---
 
@@ -34,12 +35,19 @@ o comando serve para gerar o prisma cliente que é responsavel por permitir a fa
 **Enunciado:** Escreve o modelo `Student` no `schema.prisma` com os campos: `id` (UUID automático), `name` (String), `email` (String único), `createdAt` (data de criação automática) e `updatedAt` (actualizado automaticamente com `@updatedAt`), mapeado para a tabela `students`.
 
 **Dica de arranque:**
+
 ```prisma
 model Student {
   id        String   @id @default(uuid())
-  // Completa os restantes campos e @@map("students")
+    nome String
+    email String @unique
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @default(now()) @map("updated_at")
+
+    @@map("students")
 }
 ```
+
 - [ ] Concluído
 
 ---
@@ -49,6 +57,7 @@ model Student {
 **Objectivo:** Separar nomenclatura de código da nomenclatura SQL.
 
 **Enunciado:** Dado um campo `durationMinutes Int` e uma tabela `VideoLesson`, escreve os atributos Prisma necessários para que no PostgreSQL a coluna se chame `duration_minutes` e a tabela se chame `video_lessons`.
+
 - [ ] Concluído
 
 ---
@@ -58,6 +67,7 @@ model Student {
 **Objectivo:** Distinguir colunas `NOT NULL` de colunas opcionais.
 
 **Enunciado:** Adiciona ao modelo `Course`:
+
 - `description` (texto opcional: `String?`)
 - `isPublished` (booleano com valor padrão `false`)
 - `price` (inteiro em cêntimos com valor padrão `0`)
@@ -70,6 +80,7 @@ model Student {
 **Objectivo:** Restringir valores permitidos a nível de base de dados.
 
 **Enunciado:** Cria um `enum CourseLevel` com os valores `BEGINNER`, `INTERMEDIATE`, `ADVANCED` e adiciona o campo `level CourseLevel @default(BEGINNER)` ao modelo `Course`.
+
 - [ ] Concluído
 
 ---
@@ -81,6 +92,7 @@ model Student {
 **Objectivo:** Ligar tabelas com chave estrangeira (`@relation`).
 
 **Enunciado:** Escreve os dois modelos onde um `Instructor` pode ter vários `Course[]`, mas cada `Course` pertence a exactamente um `Instructor` (`instructorId`).
+
 - [ ] Concluído
 
 ---
@@ -90,6 +102,7 @@ model Student {
 **Objectivo:** Compreender acções referenciais ao eliminar registos pai.
 
 **Enunciado:** Configura a relação entre `Course` e `Lesson` com `onDelete: Cascade`. Explica o que acontece na base de dados se eliminares um curso que tinha 10 aulas associadas.
+
 - [ ] Concluído
 
 ---
@@ -99,6 +112,7 @@ model Student {
 **Objectivo:** Modelar matrículas com metadados (`enrolledAt`).
 
 **Enunciado:** Em vez de uma relação implícita, cria o modelo intermediário `Enrollment` ligando `Student` e `Course`, garantindo com `@@unique([studentId, courseId])` que o mesmo aluno não se pode inscrever duas vezes no mesmo curso!
+
 - [ ] Concluído
 
 ---
@@ -108,6 +122,7 @@ model Student {
 **Objectivo:** Acelerar consultas frequentes.
 
 **Enunciado:** Na nossa Plataforma de Vídeo-Aulas filtramos frequentemente cursos por `instructorId` e `isPublished`. Adiciona um índice `@@index([instructorId])` no modelo `Course` e explica por que razão índices melhoram a leitura (`SELECT`).
+
 - [ ] Concluído
 
 ---
@@ -117,6 +132,7 @@ model Student {
 **Objectivo:** Saber qual comando usar em desenvolvimento e equipa.
 
 **Enunciado:** Explica a diferença entre `npx prisma migrate dev` e `npx prisma db push`. Qual dos dois gera histórico SQL versionado em `prisma/migrations/` para a equipa partilhar no Git?
+
 - [ ] Concluído
 
 ---
@@ -128,6 +144,7 @@ model Student {
 **Objectivo:** Aplicar restrição única composta directamente no PostgreSQL.
 
 **Enunciado:** Modela a tabela `Review` (`id`, `rating`, `comment`, `studentId`, `courseId`, `createdAt`) e adiciona `@@unique([studentId, courseId])` para impedir avaliações duplicadas até a nível de base de dados.
+
 - [ ] Concluído
 
 ---
@@ -137,6 +154,7 @@ model Student {
 **Objectivo:** Preparar directamente o Exercício 5.1 de `exercicios/semana-05.md`.
 
 **Enunciado:** Escreve os 3 modelos (`User`, `Category`, `Product`) com UUIDs, `@unique` no email do `User` e no nome da `Category`, e relações `1:N` (`Category -> Product` e `User -> Product`).
+
 - [ ] Concluído
 
 ---
@@ -146,6 +164,7 @@ model Student {
 **Objectivo:** Automatizar dados iniciais de desenvolvimento.
 
 **Enunciado:** Cria um pequeno script TypeScript que usa `PrismaClient` para inserir 1 instrutor e 2 cursos se ainda não existirem (dica: `prisma.instructor.upsert(...)`).
+
 - [ ] Concluído
 
 ---
@@ -157,9 +176,11 @@ model Student {
 **Objectivo:** Testar restrições reais na base de dados.
 
 **Enunciado:** Com o Docker + PostgreSQL ligados:
+
 1. Aplica a migração com `npx prisma migrate dev`.
 2. Abre `npx prisma studio`.
-3. Tenta inserir um `Course` com um `instructorId` que não existe e regista o erro de *Foreign Key* que o PostgreSQL devolve.
+3. Tenta inserir um `Course` com um `instructorId` que não existe e regista o erro de _Foreign Key_ que o PostgreSQL devolve.
+
 - [ ] Concluído
 
 ---
@@ -169,4 +190,5 @@ model Student {
 **Objectivo:** Ligar a Semana 05 ao DIP da Semana 04.
 
 **Enunciado:** Olha para a tua interface `ICoursesRepository` (`src/repositories/interfaces/courses.repository.interface.ts`). Nota que os seus métodos actualmente são síncronos (`Course[]`), mas o Prisma Client devolve sempre `Promise<Course[]>`. Lista os ajustes que precisaremos de fazer amanhã na interface e no `CoursesService` para ligar o PostgreSQL via `STORAGE_TYPE=prisma`!
+
 - [ ] Concluído
