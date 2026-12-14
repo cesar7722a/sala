@@ -7,13 +7,11 @@
 - Configurar e consultar relacionamentos 1:1, 1:N e N:N de forma eficiente, prevenindo o problema de consulta N+1.
 - Executar transacções atómicas (`$transaction`) para garantir a consistência dos dados em operações críticas.
 
-## 2. Conteúdos Previstos
-- [ ] Modelação relacional e normalização de dados.
-- [ ] Anatomia do ficheiro `schema.prisma` (datasources, generators, models, enums).
-- [ ] Gestão de migrações com a CLI: `prisma migrate dev` e `prisma db push`.
-- [ ] Consultas complexas: filtros (`where`), selecção parcial (`select`), inclusão de relações (`include`).
-- [ ] Transacções sequenciais e interactivas com Prisma Client.
-- [ ] Boas práticas na gestão da pool de conexões com PostgreSQL.
+## 2. Conteúdos Previstos e Aulas
+- [ ] **Aula 22:** [`aula-22-postgresql-e-prisma-schema.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-05/aula-22-postgresql-e-prisma-schema.md) — PostgreSQL com Docker, modelação relacional, `schema.prisma`, relações `1:N` e `prisma migrate dev`.
+- [ ] Consultas complexas com Prisma Client: filtros (`where`), projecção (`select`), inclusão de relações (`include`) e prevenção N+1.
+- [ ] Implementação do `PrismaCoursesRepository` integrado na Factory (`STORAGE_TYPE=prisma`).
+- [ ] Transacções sequenciais e interactivas (`prisma.$transaction`) para consistência ACID.
 
 ## 3. Exercícios Práticos da Semana
 Consulta o caderno de exercícios em: [`../../exercicios/semana-05.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/exercicios/semana-05.md)

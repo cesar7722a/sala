@@ -32,3 +32,6 @@ Esta directoria contém as **tarefas diárias de consolidação técnica** para 
   - [`semana-04/aula-18.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-04/aula-18.md): 15 Exercícios de Hierarquia de Erros Customizados (`AppError`, `NotFoundError`, `ConflictError`, `UnauthorizedError`) e Middleware Global.
   - [`semana-04/aula-19.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-04/aula-19.md): 15 Exercícios de Arquitectura em 3 Camadas (Controller-Service-Repository), DTOs, Contratos com Interfaces e Injecção de Dependências.
   - [`semana-04/aula-20.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-04/aula-20.md): 15 Exercícios de Inversão de Dependências (DIP), Persistência em JSON (`node:fs`) e Padrão Factory.
+
+- **Semana 05: Bases de Dados Relacionais e ORM (PostgreSQL & Prisma)**
+  - [`semana-05/aula-22.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-05/aula-22.md): 15 Exercícios de `schema.prisma`, Relações `1:N`/`N:N`, Enums, Índices e Migrações PostgreSQL.

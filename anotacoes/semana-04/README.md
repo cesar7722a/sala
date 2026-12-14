@@ -11,7 +11,7 @@
 - [x] **Aula 18:** [`aula-18-introducao-arquitectura-controller-service-repository.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-04/aula-18-introducao-arquitectura-controller-service-repository.md) — Introdução ao padrão Controller-Service-Repository, SRP e implementação da hierarquia de erros (`AppError`, `NotFoundError`, `UnauthorizedError`, `ConflictError` e `errorMiddleware`).
 - [x] **Aula 19:** [`aula-19-controller-service-repository-e-dtos.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-04/aula-19-controller-service-repository-e-dtos.md) — Refactorização Prática em 3 Camadas: DTOs, Contratos (`Interfaces`), Services puros com `AppError` e Repositories em memória.
 - [x] **Aula 20:** [`aula-20-inversao-de-dependencias-e-factory.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-04/aula-20-inversao-de-dependencias-e-factory.md) — Inversão de Dependências (DIP), `FileStorageCoursesRepository` em JSON e Padrão Factory.
-- [ ] Configuração e validação de variáveis de ambiente no arranque.
+- [x] **Aula 21:** [`aula-21-configuracao-fail-fast.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-04/aula-21-configuracao-fail-fast.md) — Configuração e validação Fail-Fast de variáveis de ambiente no arranque.
 
 ## 3. Exercícios Práticos da Semana
 Consulta o caderno de exercícios em: [`../../exercicios/semana-04.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/exercicios/semana-04.md)
