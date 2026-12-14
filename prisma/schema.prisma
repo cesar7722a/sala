@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Instructor {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  courses   Course[]
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("instructors")
+}
+
+model Course {
+  id           String     @id @default(uuid())
+  title        String     @unique
+  description  String?
+  price        Decimal    @db.Decimal(10, 2)
+  instructorId String     @map("instructor_id")
+  instructor   Instructor @relation(fields: [instructorId], references: [id])
+  lessons      Lesson[]
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@map("courses")
+}
+
+model Lesson {
+  id              String   @id @default(uuid())
+  title           String
+  durationSeconds Int      @map("duration_seconds")
+  order           Int
+  courseId        String   @map("course_id")
+  course          Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@unique([courseId, order])
+  @@map("lessons")
+}

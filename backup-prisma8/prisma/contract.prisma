@@ -1,0 +1,34 @@
+// use prisma-8
+
+model Instructor {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  courses   Course[]
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("instructors")
+}
+
+model Course {
+  id           String     @id @default(uuid())
+  title        String     @unique
+  price        Int
+  instructorId Int        @map("instructor_id")
+  instructor   Instructor @relation(fields: [instructorId], references: [id])
+  lessons      Lesson[]
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  @@map("courses")
+}
+
+model Lesson {
+  id              String   @id @default(uuid())
+  title           String
+  durationMinutes Int      @map("duration_minutes")
+  courseId        String   @map("course_id")
+  course          Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@map("lessons")
+}

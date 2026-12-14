@@ -8,7 +8,7 @@
 - Executar transacções atómicas (`$transaction`) para garantir a consistência dos dados em operações críticas.
 
 ## 2. Conteúdos Previstos e Aulas
-- [ ] **Aula 22:** [`aula-22-postgresql-e-prisma-schema.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-05/aula-22-postgresql-e-prisma-schema.md) — PostgreSQL com Docker, modelação relacional, `schema.prisma`, relações `1:N` e `prisma migrate dev`.
+- [x] **Aula 22:** [`aula-22-postgresql-e-prisma-schema.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-05/aula-22-postgresql-e-prisma-schema.md) — PostgreSQL com Docker, modelação relacional, `contract.prisma` (Prisma 8), relações `1:N` e emissão de contrato.
 - [ ] Consultas complexas com Prisma Client: filtros (`where`), projecção (`select`), inclusão de relações (`include`) e prevenção N+1.
 - [ ] Implementação do `PrismaCoursesRepository` integrado na Factory (`STORAGE_TYPE=prisma`).
 - [ ] Transacções sequenciais e interactivas (`prisma.$transaction`) para consistência ACID.
