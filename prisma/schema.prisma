@@ -55,3 +55,9 @@ model Student {
 
     @@map("students")
 }
+
+model VideoLesson {
+    id String @id @default(uuid())
+    durationMinutes Int @map("duration_minutes")
+    @@map("video_lessons")
+}

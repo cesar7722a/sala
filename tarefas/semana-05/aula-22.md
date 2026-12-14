@@ -48,7 +48,7 @@ model Student {
 }
 ```
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -58,7 +58,7 @@ model Student {
 
 **Enunciado:** Dado um campo `durationMinutes Int` e uma tabela `VideoLesson`, escreve os atributos Prisma necessários para que no PostgreSQL a coluna se chame `duration_minutes` e a tabela se chame `video_lessons`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
