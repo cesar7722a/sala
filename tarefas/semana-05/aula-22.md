@@ -93,7 +93,7 @@ model Student {
 
 **Enunciado:** Escreve os dois modelos onde um `Instructor` pode ter vários `Course[]`, mas cada `Course` pertence a exactamente um `Instructor` (`instructorId`).
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
