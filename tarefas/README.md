@@ -35,3 +35,4 @@ Esta directoria contém as **tarefas diárias de consolidação técnica** para 
 
 - **Semana 05: Bases de Dados Relacionais e ORM (PostgreSQL & Prisma)**
   - [`semana-05/aula-22.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-05/aula-22.md): 15 Exercícios de `schema.prisma`, Relações `1:N`/`N:N`, Enums, Índices e Migrações PostgreSQL.
+  - [`semana-05/aula-23.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-05/aula-23.md): 15 Exercícios de Prisma Client, `select`/`include`, Prevenção N+1 e `PrismaCoursesRepository`.

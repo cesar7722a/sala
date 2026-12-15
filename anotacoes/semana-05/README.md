@@ -9,7 +9,7 @@
 
 ## 2. Conteúdos Previstos e Aulas
 - [x] **Aula 22:** [`aula-22-postgresql-e-prisma-schema.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-05/aula-22-postgresql-e-prisma-schema.md) — PostgreSQL com Docker, modelação relacional, `contract.prisma` (Prisma 8), relações `1:N` e emissão de contrato.
-- [ ] Consultas complexas com Prisma Client: filtros (`where`), projecção (`select`), inclusão de relações (`include`) e prevenção N+1.
+- [ ] **Aula 23:** [`aula-23-prisma-client-queries-e-n-mais-1.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/anotacoes/semana-05/aula-23-prisma-client-queries-e-n-mais-1.md) — Consultas com Prisma Client, `select`/`include`, prevenção de N+1 e `PrismaCoursesRepository`.
 - [ ] Implementação do `PrismaCoursesRepository` integrado na Factory (`STORAGE_TYPE=prisma`).
 - [ ] Transacções sequenciais e interactivas (`prisma.$transaction`) para consistência ACID.
 
