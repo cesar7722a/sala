@@ -150,7 +150,7 @@ o que geera historico para versionamento do git é npm prisma migrations --name 
 
 **Enunciado:** Modela a tabela `Review` (`id`, `rating`, `comment`, `studentId`, `courseId`, `createdAt`) e adiciona `@@unique([studentId, courseId])` para impedir avaliações duplicadas até a nível de base de dados.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 

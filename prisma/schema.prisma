@@ -84,3 +84,13 @@ model Enrollment {
 
   @@id([courseId, studentId])
 }
+
+model Review {
+    id String @id @default(uuid())
+    rating Int
+    comment String
+    studentId String
+    courseId String
+    createdAt DateTime @default(now())
+    @@unique([studentId, courseId])
+}
