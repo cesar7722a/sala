@@ -170,7 +170,7 @@ o que geera historico para versionamento do git é npm prisma migrations --name 
 
 **Enunciado:** Cria um pequeno script TypeScript que usa `PrismaClient` para inserir 1 instrutor e 2 cursos se ainda não existirem (dica: `prisma.instructor.upsert(...)`).
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -186,7 +186,7 @@ o que geera historico para versionamento do git é npm prisma migrations --name 
 2. Abre `npx prisma studio`.
 3. Tenta inserir um `Course` com um `instructorId` que não existe e regista o erro de _Foreign Key_ que o PostgreSQL devolve.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
