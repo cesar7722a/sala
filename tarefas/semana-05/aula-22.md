@@ -136,7 +136,9 @@ Os índices (Indexes) melhoram a leitura (SELECT) porque permitem à base de dad
 
 **Enunciado:** Explica a diferença entre `npx prisma migrate dev` e `npx prisma db push`. Qual dos dois gera histórico SQL versionado em `prisma/migrations/` para a equipa partilhar no Git?
 
-- [ ] Concluído
+o que geera historico para versionamento do git é npm prisma migrations --name nome_da_migraton
+
+- [x] Concluído
 
 ---
 
