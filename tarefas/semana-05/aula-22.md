@@ -196,4 +196,8 @@ o que geera historico para versionamento do git é npm prisma migrations --name 
 
 **Enunciado:** Olha para a tua interface `ICoursesRepository` (`src/repositories/interfaces/courses.repository.interface.ts`). Nota que os seus métodos actualmente são síncronos (`Course[]`), mas o Prisma Client devolve sempre `Promise<Course[]>`. Lista os ajustes que precisaremos de fazer amanhã na interface e no `CoursesService` para ligar o PostgreSQL via `STORAGE_TYPE=prisma`!
 
-- [ ] Concluído
+precisamos de deixar as interface para returnar um Promise com o tipo de dados que a promise deve retornar.
+
+no courses service devemos ligar tornar os metodos assincronos
+
+- [x] Concluído

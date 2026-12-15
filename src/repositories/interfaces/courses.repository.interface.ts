@@ -1,9 +1,9 @@
 import { Course as Course, CreateCourseDTO } from "../../types/course.types.js";
 
 export interface ICoursesRepository {
-  findAll(): Course[];
-  findById(id: string): Course | undefined;
-  findByTitle(title: string): Course | undefined;
-  create(course: CreateCourseDTO): Course;
-  delete(id: string): void;
+  findAll(): Promise<Course[]>;
+  findById(id: string): Promise<Course | undefined>;
+  findByTitle(title: string): Promise<Course | undefined>;
+  create(course: CreateCourseDTO): Promise<Course>;
+  delete(id: string): Promise<void>;
 }
