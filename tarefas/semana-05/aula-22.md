@@ -160,7 +160,7 @@ o que geera historico para versionamento do git é npm prisma migrations --name 
 
 **Enunciado:** Escreve os 3 modelos (`User`, `Category`, `Product`) com UUIDs, `@unique` no email do `User` e no nome da `Category`, e relações `1:N` (`Category -> Product` e `User -> Product`).
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
