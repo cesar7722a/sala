@@ -25,18 +25,18 @@ model Instructor {
 }
 
 model Course {
-  id           String     @id @default(uuid())
-  title        String     @unique
+  id           String       @id @default(uuid())
+  title        String       @unique
   description  String?
-  price        Decimal    @db.Decimal(10, 2)
-  instructorId String     @map("instructor_id")
-  isPublished  Boolean    @default(false)
-  instructor   Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  price        Decimal      @db.Decimal(10, 2)
+  instructorId String       @map("instructor_id")
+  isPublished  Boolean      @default(false)
+  instructor   Instructor   @relation(fields: [instructorId], references: [id], onDelete: Cascade)
   lessons      Lesson[]
-  createdAt    DateTime   @default(now()) @map("created_at")
-  updatedAt    DateTime   @updatedAt @map("updated_at")
-  level    CourseLevel @default(BEGINNER)
-  enrollments Enrollment[]
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+  level        CourseLevel  @default(BEGINNER)
+  enrollments  Enrollment[]
 
   @@index([instructorId])
   @@map("courses")
@@ -57,19 +57,20 @@ model Lesson {
 }
 
 model Student {
-    id   String @id @default(uuid())
-    nome String 
-    email String @unique
-    createdAt DateTime @default(now()) @map("created_at")
-    updatedAt DateTime @default(now()) @map("updated_at")
+  id          String       @id @default(uuid())
+  nome        String
+  email       String       @unique
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @default(now()) @map("updated_at")
     enrollments Enrollment[]
 
     @@map("students")
 }
 
 model VideoLesson {
-    id String @id @default(uuid())
-    durationMinutes Int @map("duration_minutes")
+  id              String @id @default(uuid())
+  durationMinutes Int    @map("duration_minutes")
+
     @@map("video_lessons")
 }
 
@@ -78,43 +79,44 @@ model Enrollment {
   studentId  String
   enrolledAt DateTime @default(now())
 
-  course  Course   @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
 
-   student Student   @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Restrict)
 
   @@id([courseId, studentId])
 }
 
 model Review {
-    id String @id @default(uuid())
-    rating Int
-    comment String
+  id        String   @id @default(uuid())
+  rating    Int
+  comment   String
     studentId String
-    courseId String
+  courseId  String
     createdAt DateTime @default(now())
+
     @@unique([studentId, courseId])
 }
 
 //tarefa 12- modelacao do exercicio 5.1 
 
 model User {
-    id String @id @default(uuid())
-    nome String
-    email String @unique
-    product Product[]
+  id      String    @id @default(uuid())
+  nome    String
+  email   String    @unique
+  product Product[]
 }
 
-model Category{
-    id String @id @default(uuid())
-    nome String @unique
-    products Product[]
+model Category {
+  id       String    @id @default(uuid())
+  nome     String    @unique
+  products Product[]
 }
 
-model Product{
-    id String @id @default(uuid())
-    nome String
-    categoryId String
-    userId String
-    category Category @relation(fields: [categoryId], references: [id])
-    user User @relation(fields: [userId], references: [id])
+model Product {
+  id         String   @id @default(uuid())
+  nome       String
+  categoryId String
+  userId     String
+  category   Category @relation(fields: [categoryId], references: [id])
+  user       User     @relation(fields: [userId], references: [id])
 }
