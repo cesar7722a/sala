@@ -92,7 +92,7 @@ Implementa `ICoursesRepository` ligando os métodos `findAll`, `findById`, `find
 
 Adiciona a opção `"prisma"` em `makeCoursesController()`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -108,4 +108,4 @@ Captura o código `P2002` (violação de `@unique`) e converte em `ConflictError
 
 Arranca o servidor com `STORAGE_TYPE=prisma`, cria um curso via `POST`, reinicia o servidor e confirma no `GET` e no `prisma studio` que o dado veio do PostgreSQL.
 
-- [ ] Concluído
+- [x] Concluído
