@@ -1,0 +1,62 @@
+import { prisma } from "../../lib/prisma.js";
+import { CreateCourseDTO, Course } from "../../types/course.types.js";
+import { ICoursesRepository } from "../interfaces/courses.repository.interface.js";
+
+export class IPrismaCoursesRepository implements ICoursesRepository {
+  async create(data: CreateCourseDTO): Promise<Course> {
+    const courses = await prisma.course.create({
+      data,
+    });
+    const formattedCourse: Course = {
+      ...courses,
+      price: Number(data.price),
+    };
+
+    return formattedCourse;
+  }
+
+  async findAll(): Promise<Course[]> {
+    const allCourses = await prisma.course.findMany();
+
+    return allCourses.map((course) => ({
+      ...course,
+      price: Number(course.price),
+    }));
+  }
+
+  async findById(id: string): Promise<Course | null> {
+    const course = await prisma.course.findUnique({
+      where: { id },
+    });
+
+    if (!course) {
+      return null;
+    }
+
+    return {
+      ...course,
+      price: Number(course.price),
+    };
+  }
+
+  async findByTitle(title: string): Promise<Course | undefined | null> {
+    const course = await prisma.course.findUnique({
+      where: { title },
+    });
+
+    if (!course) {
+      return null;
+    }
+
+    return {
+      ...course,
+      price: Number(course.price),
+    };
+  }
+
+  async delete(id: string): Promise<void> {
+    await prisma.course.delete({
+      where: { id },
+    });
+  }
+}
