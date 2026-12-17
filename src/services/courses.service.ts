@@ -8,10 +8,14 @@ import type {
 import { AppError } from "../errors/AppError.js";
 import ConflictError from "../errors/ConflictError.js";
 import NotFoundError from "../errors/NotFoundError.js";
+import { IInstructorRepostory } from "../repositories/interfaces/instructors.repository.interface.js";
 
 export class CoursesService {
   // Injecção de Dependência: recebe o contrato, nunca a implementação presa!
-  constructor(private readonly coursesRepository: ICoursesRepository) {}
+  constructor(
+    private readonly coursesRepository: ICoursesRepository,
+    private readonly instructorRepository: IInstructorRepostory,
+  ) {}
 
   async listCourses(
     query: ListCoursesQueryDTO,
@@ -76,6 +80,14 @@ export class CoursesService {
   async createCourse(data: CreateCourseDTO): Promise<Course> {
     if (data.price <= 0) {
       throw new AppError("O preço do curso deve ser maior que zero.", 400);
+    }
+
+    const exitInstructor = await this.instructorRepository.findById(
+      data.instructorId,
+    );
+
+    if (!exitInstructor) {
+      throw new NotFoundError("Nao exite um instrutor com este ID!!");
     }
 
     const existing = await this.coursesRepository.findByTitle(data.title);
