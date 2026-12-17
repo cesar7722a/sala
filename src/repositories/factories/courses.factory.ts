@@ -2,16 +2,16 @@ import process from "node:process";
 import { CoursesController } from "../../controllers/courses.controller.js";
 import { ICoursesRepository } from "../interfaces/courses.repository.interface.js";
 import { FileStorageCoursesRepository } from "../file/courses.file.repository.js";
-import { InMemoryCoursesRepository } from "../in-memory/courses.repository.js";
 import { CoursesService } from "../../services/courses.service.js";
+import { IPrismaCoursesRepository } from "../prisma/courses.prisma.repository.js";
 
 export function makeCoursesController(): CoursesController {
-  const storageType = process.env.STORAGE_TYPE ?? "memory";
+  const storageType = process.env.STORAGE_TYPE ?? "prisma";
 
   const repository: ICoursesRepository =
-    storageType === "file"
-      ? new FileStorageCoursesRepository()
-      : new InMemoryCoursesRepository();
+    storageType === "prisma"
+      ? new IPrismaCoursesRepository()
+      : new FileStorageCoursesRepository();
 
   const service = new CoursesService(repository);
   return new CoursesController(service);

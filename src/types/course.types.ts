@@ -1,5 +1,3 @@
-import { Prisma } from "../generated/prisma/client.js";
-
 export interface Course {
   id: string;
   title: string;
@@ -14,6 +12,7 @@ export interface CreateCourseDTO {
   title: string;
   price: number;
   instructorId: string;
+  description?: string;
 }
 
 export interface ListCoursesQueryDTO {
