@@ -18,7 +18,7 @@ Cria `src/lib/prisma.ts` usando `@prisma/adapter-pg` e `PrismaClient` de `../gen
 
 Cria um script rápido que insere um `Instructor` (`name`, `email`) e imprime o `id` UUID gerado. _(Não te esqueças de `await prisma.$disconnect()` no fim do script!)_
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 03 — Listar Cursos Publicados (`findMany` + `where`)
 
@@ -30,7 +30,7 @@ Lista apenas os cursos com `isPublished: true`, ordenados do mais recente para o
 
 Implementa uma função que recebe um `id` e usa `prisma.course.findUnique({ where: { id } })`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 05 — Actualizar e Eliminar (`update` e `delete`)
 
