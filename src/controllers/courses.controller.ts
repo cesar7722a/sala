@@ -62,10 +62,14 @@ export class CoursesController {
     }
   };
 
-  delete = async (req: Request, res: Response) => {
-    const id = String(req.params.id);
-    await this.coursesService.deleteCourse(id);
-    return res.status(204).send();
+  delete = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = String(req.params.id);
+      await this.coursesService.deleteCourse(id);
+      return res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
   };
 
   published = async (req: Request, res: Response, next: NextFunction) => {
