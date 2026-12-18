@@ -1,4 +1,4 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import type { CoursesService } from "../services/courses.service.js";
 import { AppError } from "../errors/AppError.js";
 
@@ -39,28 +39,45 @@ export class CoursesController {
     return res.status(200).json({ success: true, data: course });
   };
 
-  create = async (req: Request, res: Response) => {
-    const { title, price, instructorId } = req.body;
+  create = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { title, price, instructorId } = req.body;
 
-    if (!title || typeof price !== "number" || !instructorId) {
-      throw new AppError(
-        "Campos obrigatórios inválidos: 'title' (string), 'price' (number) e 'instructorId' (number) são necessários.",
-        400,
-      );
+      if (!title || typeof price !== "number" || !instructorId) {
+        throw new AppError(
+          "Campos obrigatórios inválidos: 'title' (string), 'price' (number) e 'instructorId' (number) são necessários.",
+          400,
+        );
+      }
+
+      const newCourse = await this.coursesService.createCourse({
+        title,
+        price,
+        instructorId,
+      });
+
+      return res.status(201).json({ success: true, data: newCourse });
+    } catch (error) {
+      next(error);
     }
-
-    const newCourse = await this.coursesService.createCourse({
-      title,
-      price,
-      instructorId,
-    });
-
-    return res.status(201).json({ success: true, data: newCourse });
   };
 
   delete = async (req: Request, res: Response) => {
     const id = String(req.params.id);
     await this.coursesService.deleteCourse(id);
     return res.status(204).send();
+  };
+
+  published = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = String(req.params.id);
+      const { isPublished } = req.body;
+
+      const course = await this.coursesService.publishedCourse(isPublished, id);
+
+      res.status(200).json({ sucesso: true, course });
+    } catch (error) {
+      next(error);
+    }
   };
 }

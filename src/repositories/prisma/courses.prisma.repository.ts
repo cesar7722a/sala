@@ -54,6 +54,20 @@ export class IPrismaCoursesRepository implements ICoursesRepository {
     };
   }
 
+  async publishedCourse(isPublished: boolean, id: string): Promise<Course> {
+    const coursePublish = await prisma.course.update({
+      where: { id },
+      data: {
+        isPublished: isPublished,
+      },
+    });
+
+    return {
+      ...coursePublish,
+      price: Number(coursePublish.price),
+    };
+  }
+
   async delete(id: string): Promise<void> {
     await prisma.course.delete({
       where: { id },

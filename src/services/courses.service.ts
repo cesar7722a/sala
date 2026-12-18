@@ -107,4 +107,8 @@ export class CoursesService {
     }
     await this.coursesRepository.delete(id);
   }
+
+  async publishedCourse(isPublished: boolean, id: string) {
+    return await this.coursesRepository.publishedCourse(isPublished, id);
+  }
 }

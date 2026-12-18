@@ -10,5 +10,6 @@ coursesRouter.get("/", coursesController.list);
 coursesRouter.get("/:id", coursesController.getById);
 coursesRouter.post("/", coursesController.create);
 coursesRouter.delete("/:id", adminGuard, coursesController.delete);
+coursesRouter.patch("/:id", coursesController.published);
 
 export default coursesRouter;
