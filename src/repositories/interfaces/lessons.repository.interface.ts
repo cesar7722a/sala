@@ -1,11 +1,14 @@
 import { CreateLessonDTO, Lesson } from "../../types/lesson.types.js";
 
 export interface ILessonRepository {
-  findAllByCourse(courseId: string): Lesson[];
+  // findAllByCourse(courseId: string): Promise<Lesson[]>;
 
-  findByTitleInCourse(courseId: string, title: string): Lesson | undefined;
+  // findByTitleInCourse(
+  //   courseId: string,
+  //   title: string,
+  // ): Promise<Lesson | undefined>;
 
-  create(data: CreateLessonDTO): Lesson;
+  create(data: CreateLessonDTO): Promise<Lesson>;
 
-  findAllLessonsByCourse(coursesId: string): Promise<Lesson[]>;
+  // findAllLessonsByCourse(coursesId: string): Promise<Promise<Lesson[]>>;
 }

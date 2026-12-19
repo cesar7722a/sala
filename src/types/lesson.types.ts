@@ -3,7 +3,7 @@ export interface Lesson {
   courseId: string;
   order: number;
   title: string;
-  durationMinutes: number;
+  durationSeconds: number;
   createdAt: Date;
 }
 
@@ -11,5 +11,5 @@ export interface CreateLessonDTO {
   courseId: string;
   title: string;
   order: number;
-  durationMinutes: number;
+  durationSeconds: number;
 }
