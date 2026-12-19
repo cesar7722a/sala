@@ -16,7 +16,13 @@ export class IPrismaCoursesRepository implements ICoursesRepository {
   }
 
   async findAll(): Promise<Course[]> {
-    const allCourses = await prisma.course.findMany();
+    const allCourses = await prisma.course.findMany({
+      include: {
+        lessons: {
+          orderBy: { order: "asc" },
+        },
+      },
+    });
 
     return allCourses.map((course) => ({
       ...course,

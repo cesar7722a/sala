@@ -52,7 +52,7 @@ Lista todos os `Instructor` devolvendo **apenas** `id` e `name`, escondendo o `e
 
 Lista os cursos incluindo todas as suas `lessons` ordenadas por `order: "asc"`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 08 — Combinar `include` + `select` (N+1 Zero)
 
