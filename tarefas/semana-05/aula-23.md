@@ -36,7 +36,7 @@ Implementa uma função que recebe um `id` e usa `prisma.course.findUnique({ whe
 
 Publica um curso alterando `isPublished` para `true` com `prisma.course.update(...)` e remove um registo de teste com `prisma.course.delete(...)`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -46,7 +46,7 @@ Publica um curso alterando `isPublished` para `true` com `prisma.course.update(.
 
 Lista todos os `Instructor` devolvendo **apenas** `id` e `name`, escondendo o `email`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 07 — Incluir Relações (`include`)
 

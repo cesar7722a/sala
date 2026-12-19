@@ -1,5 +1,9 @@
 import { prisma } from "../../lib/prisma.js";
-import { Instructor, InstructorDto } from "../../types/instructors.types.js";
+import {
+  Instructor,
+  InstructorDto,
+  InstructorSelect,
+} from "../../types/instructors.types.js";
 import { IInstructorRepostory } from "../interfaces/instructors.repository.interface.js";
 
 export class IPrismaInstructorRepository implements IInstructorRepostory {
@@ -20,9 +24,10 @@ export class IPrismaInstructorRepository implements IInstructorRepostory {
     return allInstructors;
   }
 
-  async findById(id: string): Promise<Instructor | null | undefined> {
+  async findById(id: string): Promise<InstructorSelect | null> {
     const instructorById = await prisma.instructor.findUnique({
       where: { id },
+      select: { id: true, name: true },
     });
 
     return instructorById;

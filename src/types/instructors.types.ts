@@ -12,3 +12,8 @@ export interface InstructorDto {
   nome: string;
   email: string;
 }
+
+export interface InstructorSelect {
+  id: string;
+  name: string;
+}
