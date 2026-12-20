@@ -21,6 +21,12 @@ export class IPrismaCoursesRepository implements ICoursesRepository {
         lessons: {
           orderBy: { order: "asc" },
         },
+        instructor: {
+          select: {
+            name: true,
+          },
+        },
+        _count: { select: { lessons: true } },
       },
     });
 
