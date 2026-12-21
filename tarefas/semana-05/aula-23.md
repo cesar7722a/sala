@@ -70,7 +70,7 @@ Implementa paginação real na base de dados calculando `skip = (page - 1) * lim
 
 Filtra cursos cujo título contém uma palavra-chave usando `where: { title: { contains: search, mode: "insensitive" } }`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -86,7 +86,7 @@ Implementa `PrismaProductsRepository` com o método `listByCategory(categoryId: 
 
 Implementa `ICoursesRepository` ligando os métodos `findAll`, `findById`, `findByTitle`, `create` e `delete` ao PostgreSQL via `prisma`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 13 — Ligar na Factory (`STORAGE_TYPE=prisma`)
 
