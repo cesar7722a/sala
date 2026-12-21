@@ -58,7 +58,7 @@ Lista os cursos incluindo todas as suas `lessons` ordenadas por `order: "asc"`.
 
 Lista cursos incluindo `instructor: { select: { name: true } }` e `_count: { select: { lessons: true } }` numa única chamada.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 09 — Paginação no SQL (`skip` e `take`)
 
