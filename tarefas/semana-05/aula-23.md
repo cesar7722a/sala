@@ -80,7 +80,7 @@ Filtra cursos cujo título contém uma palavra-chave usando `where: { title: { c
 
 Implementa `PrismaProductsRepository` com o método `listByCategory(categoryId: string)` trazendo `category: { select: { nome: true } }` e `user: { select: { nome: true } }` (sem expor `email`).
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 12 — `PrismaCoursesRepository`
 
