@@ -126,4 +126,9 @@ export class CoursesService {
       data: courseWithPaginatio.data,
     };
   }
+
+  async findCourseByTitle(title: string) {
+    const course = await this.coursesRepository.findByTitle(title);
+    return course;
+  }
 }

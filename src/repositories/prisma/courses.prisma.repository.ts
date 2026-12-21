@@ -121,4 +121,20 @@ export class IPrismaCoursesRepository implements ICoursesRepository {
       data: courses,
     };
   }
+
+  async findCourseByTitle(title: string): Promise<Course[]> {
+    const course = await prisma.course.findMany({
+      where: {
+        title: {
+          contains: title,
+          mode: "insensitive",
+        },
+      },
+    });
+
+    return course.map((course) => ({
+      ...course,
+      price: Number(course.price),
+    }));
+  }
 }

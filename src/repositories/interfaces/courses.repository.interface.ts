@@ -14,5 +14,6 @@ export interface ICoursesRepository {
     skip: number,
     take: number,
   ): Promise<PaginatedResult<Course>>;
+  findCourseByTitle(title: string): Promise<Course[]>;
   delete(id: string): Promise<void>;
 }

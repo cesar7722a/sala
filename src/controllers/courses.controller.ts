@@ -106,4 +106,19 @@ export class CoursesController {
       next(error);
     }
   };
+
+  findCourseByTitle = async (
+    req: Request,
+    resp: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const search = String(req.query.search);
+
+      const course = await this.coursesService.findCourseByTitle(search);
+      resp.status(200).json({ sucesso: true, course });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

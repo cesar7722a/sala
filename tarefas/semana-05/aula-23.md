@@ -64,7 +64,7 @@ Lista cursos incluindo `instructor: { select: { name: true } }` e `_count: { sel
 
 Implementa paginação real na base de dados calculando `skip = (page - 1) * limit` e `take = limit`, usando `Promise.all([prisma.course.findMany(...), prisma.course.count(...)])`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 10 — Filtro Textual Case-Insensitive
 
