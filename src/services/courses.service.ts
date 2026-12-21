@@ -111,4 +111,19 @@ export class CoursesService {
   async publishedCourse(isPublished: boolean, id: string) {
     return await this.coursesRepository.publishedCourse(isPublished, id);
   }
+
+  async findCourseWithPagination(
+    skip: number,
+    take: number,
+  ): Promise<PaginatedResult<Course>> {
+    const courseWithPaginatio =
+      await this.coursesRepository.findCourseWidhPagination(skip, take);
+    return {
+      page: courseWithPaginatio.page,
+      limit: courseWithPaginatio.limit,
+      totalItems: courseWithPaginatio.totalItems,
+      totalPages: courseWithPaginatio.totalPages,
+      data: courseWithPaginatio.data,
+    };
+  }
 }

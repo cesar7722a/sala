@@ -1,4 +1,8 @@
-import { Course as Course, CreateCourseDTO } from "../../types/course.types.js";
+import {
+  Course as Course,
+  CreateCourseDTO,
+  PaginatedResult,
+} from "../../types/course.types.js";
 
 export interface ICoursesRepository {
   findAll(): Promise<Course[]>;
@@ -6,5 +10,9 @@ export interface ICoursesRepository {
   findByTitle(title: string): Promise<Course | undefined | null>;
   publishedCourse(isPublished: boolean, id: string): Promise<Course>;
   create(course: CreateCourseDTO): Promise<Course>;
+  findCourseWidhPagination(
+    skip: number,
+    take: number,
+  ): Promise<PaginatedResult<Course>>;
   delete(id: string): Promise<void>;
 }

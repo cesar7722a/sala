@@ -6,6 +6,7 @@ const coursesController = makeCoursesController();
 const coursesRouter = Router();
 
 coursesRouter.get("/featured", coursesController.featured);
+coursesRouter.get("/pagination", coursesController.courseWithPaginated);
 coursesRouter.get("/", coursesController.list);
 coursesRouter.get("/:id", coursesController.getById);
 coursesRouter.post("/", coursesController.create);

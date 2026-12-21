@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import type { CoursesService } from "../services/courses.service.js";
 import { AppError } from "../errors/AppError.js";
+import { prisma } from "../lib/prisma.js";
 
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
@@ -80,6 +81,27 @@ export class CoursesController {
       const course = await this.coursesService.publishedCourse(isPublished, id);
 
       res.status(200).json({ sucesso: true, course });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  courseWithPaginated = async (
+    req: Request,
+    resp: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const { page, limit } = req.query;
+
+      const skip = (Number(page) - 1) * Number(limit);
+
+      const data = await this.coursesService.findCourseWithPagination(
+        skip,
+        Number(limit),
+      );
+
+      resp.status(200).json({ sucesso: true, data });
     } catch (error) {
       next(error);
     }

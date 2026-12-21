@@ -1,5 +1,9 @@
 import { prisma } from "../../lib/prisma.js";
-import { CreateCourseDTO, Course } from "../../types/course.types.js";
+import {
+  CreateCourseDTO,
+  Course,
+  PaginatedResult,
+} from "../../types/course.types.js";
 import { ICoursesRepository } from "../interfaces/courses.repository.interface.js";
 
 export class IPrismaCoursesRepository implements ICoursesRepository {
@@ -84,5 +88,37 @@ export class IPrismaCoursesRepository implements ICoursesRepository {
     await prisma.course.delete({
       where: { id },
     });
+  }
+
+  async findCourseWidhPagination(
+    skip: number,
+    take: number,
+  ): Promise<PaginatedResult<Course>> {
+    const [allCourses, totalItems] = await Promise.all([
+      prisma.course.findMany({
+        skip,
+        take,
+        orderBy: {
+          createdAt: "desc",
+        },
+      }),
+
+      prisma.course.count(),
+    ]);
+
+    const courses = allCourses.map((course) => ({
+      ...course,
+      price: Number(course.price),
+    }));
+
+    const totalPages = Math.ceil(totalItems / take);
+
+    return {
+      page: Math.floor(skip / take) + 1,
+      limit: take,
+      totalItems,
+      totalPages,
+      data: courses,
+    };
   }
 }
