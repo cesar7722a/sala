@@ -24,7 +24,7 @@ Cria um script rápido que insere um `Instructor` (`name`, `email`) e imprime o 
 
 Lista apenas os cursos com `isPublished: true`, ordenados do mais recente para o mais antigo (`orderBy: { createdAt: "desc" }`).
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 04 — Busca Única (`findUnique`)
 
