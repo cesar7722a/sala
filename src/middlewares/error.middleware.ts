@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { AppError } from "../errors/AppError.js";
+import { Prisma } from "../generated/prisma/client.js";
 
 /**
  * Middleware Global de Tratamento de Erros
@@ -19,10 +20,28 @@ export default function errorMiddleware(
     return;
   }
 
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    if (err.code === "P2002") {
+      res.status(409).json({
+        status: "error",
+        message: "Já existe um registo com esses dados.",
+      });
+      return;
+    }
+
+    if (err.code === "P2025") {
+      res.status(404).json({
+        status: "error",
+        message: "Recurso não encontrado.",
+      });
+      return;
+    }
+  }
+
   const errorMessage = err instanceof Error ? err.message : "Erro desconhecido";
   const errorStack = err instanceof Error ? err.stack : undefined;
 
-  console.error("💥 [Erro Inesperado 500]:", {
+  console.error("[Erro Inesperado 500]:", {
     method: req.method,
     url: req.originalUrl,
     message: errorMessage,
