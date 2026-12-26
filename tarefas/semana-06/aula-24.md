@@ -24,7 +24,7 @@
 
 **Dica de arranque:** `import { z } from "zod";`
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 03 — Inferência de tipo
 
