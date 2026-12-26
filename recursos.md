@@ -52,8 +52,9 @@ Este ficheiro reúne referências e documentações técnicas oficiais, verifica
 
 ## Semana 6: Validação de Dados e Tratamento Consistente de Erros
 - [Zod Official Documentation](https://zod.dev/)
-- [Zod Type Inference (`z.infer`) Guide](https://zod.dev/?id=type-inference)
-- [Zod Custom Validation and Refinements](https://zod.dev/?id=refine)
+- [Zod API Reference (Schemas, `z.infer`, `safeParse`, Coercion)](https://zod.dev/api)
+- [Zod Error Customization and Refinements](https://zod.dev/error-customization)
+- [Express 5 API Reference (`req.query`, Error Handling)](https://expressjs.com/en/5x/api.html)
 - [RFC 7807: Problem Details for HTTP APIs (Padrão de Erro)](https://datatracker.ietf.org/doc/html/rfc7807)
 
 ---

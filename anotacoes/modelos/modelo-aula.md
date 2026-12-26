@@ -44,22 +44,22 @@ export function exemplo(): void {
 1. **Exercício 1:** [Enunciado simples de fixação]
 2. **Exercício 2:** [Refactorização ou caso de borda]
 
-## 8. Desafio Individual
+## 9. Desafio Individual
 [Desafio autónomo que exige pensar na solução antes de consultar documentação adicional]
 
-## 9. Aplicação no Projecto da Empresa
+## 10. Aplicação no Projecto da Empresa
 - Onde este padrão ou conceito pode ser identificado ou aplicado na base de código da empresa?
 - Que benefícios traz para a robustez da aplicação corporativa?
 *(Nota: não colar credenciais ou código confidencial)*
 
-## 10. Dúvidas e Dificuldades
+## 11. Dúvidas e Dificuldades
 - **Dúvida:** [Registar a questão técnica surgida durante a sessão]
 - **Esclarecimento:** [Como foi esclarecida com o mentor ou via documentação]
 
-## 11. O que Aprendi
+## 12. O que Aprendi
 [Resumo em tópicos das 3 a 5 ideias-chave mais importantes retidas nos 10 minutos finais]
 
-## 12. Critérios de Conclusão
+## 13. Critérios de Conclusão
 - [ ] Todos os exemplos de código foram executados e compreendidos.
 - [ ] O exercício prático foi concluído com sucesso.
 - [ ] Os conceitos foram documentados de forma clara.

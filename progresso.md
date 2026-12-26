@@ -6,10 +6,10 @@ Este ficheiro serve como o teu diário de bordo e painel de controlo técnico. D
 
 ## 1. Visão Geral do Progresso
 
-- **Estado Actual:** 🔄 Semana 05 em Curso (Fase 2: APIs e Arquitectura) — Bases de Dados Relacionais e ORM (PostgreSQL & Prisma)
-- **Horas Acumuladas:** 37.5 / 108 horas previstas (37h30 concluídas: 18h00 Fase 1 + 18h00 Semanas 03–04 + 1h30 Semana 05)
+- **Estado Actual:** 🔄 Semana 05 em Curso (Fase 3: Bases de Dados e Validação) — Bases de Dados Relacionais e ORM (PostgreSQL & Prisma); material da Semana 06 preparado e pronto para estudo
+- **Horas Acumuladas:** 37.5 / 108 horas previstas (37h30 registadas: 18h00 Fase 1 + 18h00 Semanas 03–04 + 1h30 Semana 05; horas da Aula 23 ainda por registar)
 - **Semanas Concluídas:** 4 / 12 semanas (Semanas 01, 02, 03 e 04 100% concluídas)
-- **Exercícios Concluídos:** 13 (Semanas 01–04 completas: Exercícios 4.1, 4.2, 4.3 + módulos `courses`, `lessons`, `enrollments`, `students` e `reviews` em 3 camadas)
+- **Exercícios Concluídos:** 13 (12 exercícios das Semanas 01–04 + Desafio Integrador v1 da Semana 03)
 - **Funcionalidades Aplicadas na Empresa:** Plataforma de Vídeo-Aulas (API v1 completa em 3 camadas com DIP, Factories, persistência em JSON, `AppError` global e configuração Fail-Fast)
 
 **Conteúdos abordados na preparação da Aula 15:**
@@ -31,8 +31,8 @@ Este ficheiro serve como o teu diário de bordo e painel de controlo técnico. D
 | **02** | JavaScript Assíncrono, Event Loop e Streams        |     9 / 9h      |  ✅ Concluído  |                                                              Exercícios 2.1 a 2.3, `safeAsync`, ADR-001, Ingestão de Vídeo e Bootstrap Integrador concluídos com distinção.                                                               | Data 2026-11-21   |
 | **03** | Protocolo HTTP, REST e Express.js                  |    9h00 / 9h    |  ✅ Concluído  | Exercícios 3.1, 3.2, 3.3 e Desafio Integrador v1 concluídos com distinção. API modular com prefixo `/api/v1`, sub-recursos de aulas, guard de admin, paginação defensiva e middleware global de erros. | Data 2026-11-28   |
 | **04** | Arquitectura Controller-Service-Repository & SOLID |    9h00 / 9h    |  ✅ Concluído  | Exercícios 4.1, 4.2 e 4.3 + módulos `reviews` e `enrollments` concluídos com distinção. `AppError`, 3 camadas com DTOs, DIP, `FileStorageRepository`, Factories e Fail-Fast Config. | Data 2026-12-14   |
-| **05** | PostgreSQL, Modelação e Prisma ORM                 |    1h30 / 9h    |  🔄 Em Curso   | Aula 22 concluída: PostgreSQL 16 em Docker (`videoplatform_postgres`), Prisma 8 (`@prisma/orm-postgres`), `contract.prisma` com `Instructor`, `Course` e `Lesson` (`1:N`) e `db.ts` configurado. | -                 |
-| **06** | Validação com Zod e Tratamento Global de Erros     |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
+| **05** | PostgreSQL, Modelação e Prisma ORM                 |    1h30 / 9h    |  🔄 Em Curso   | Aula 22 e Aula 23 em execução no código: PostgreSQL 16 em Docker (`videoplatform_postgres`), Prisma 7.10.1 (`@prisma/adapter-pg`), `prisma/schema.prisma`, migrações, `PrismaCoursesRepository`, `seed.ts` e tarefas da aula 23 concluídas até 2026-12-22; horas e `$transaction` ainda pendentes. | -                 |
+| **06** | Validação com Zod e Tratamento Global de Erros     |     0 / 9h      | ⏳ Por Iniciar | Material criado: Aulas 24–29 em `anotacoes/semana-06/`, 3 exercícios sem soluções em `exercicios/semana-06.md` e 90 tarefas em `tarefas/semana-06/`. Requer `npm install zod`. | -                 |
 | **07** | Autenticação com JWT e Hashing Criptográfico       |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
 | **08** | Autorização RBAC e OWASP API Security              |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
 | **09** | Testes Automatizados com Vitest/Jest e Supertest   |     0 / 9h      | ⏳ Por Iniciar |                                                                                                                     -                                                                                                                     | -                 |
@@ -94,4 +94,6 @@ _Legenda de Estado: ⏳ Por Iniciar | 🔄 Em Curso | ✅ Concluído_
 - [x] **Aula 19 (Concluída):** Refactorização prática em 3 camadas (`Controller-Service-Repository`), DTOs e integração com `AppError` (Exercício 4.2).
 - [x] **Aula 20 (Concluída e Consolidada):** Inversão de Dependências (DIP), `FileStorageRepository` em JSON e Padrão Factory (Exercício 4.3).
 - [x] **Concluir a Semana 04:** Arquitectura Controller-Service-Repository, SOLID (SRP/DIP), `AppError`, Factories e Fail-Fast Config — 9h00 / 9h00 cumpridas.
-- [ ] **Semana 05 (Em Curso — Aula 22):** Configurar PostgreSQL, modelar `schema.prisma`, executar migrações com `prisma migrate dev` e ligar o `PrismaCoursesRepository` à nossa Factory.
+- [x] **Semana 05 (Aulas 22–23):** Configurar PostgreSQL 16 em Docker, modelar `prisma/schema.prisma`, executar migrações, ligar o `PrismaCoursesRepository` à Factory e concluir as tarefas da Aula 23.
+- [ ] **Fechar a Semana 05:** registar as horas da Aula 23, implementar `$transaction` e paginação SQL em `CoursesService.listCourses`, e actualizar `anotacoes/semana-05/README.md`.
+- [ ] **Iniciar a Semana 06 (Aula 24):** instalar `zod` e estudar as Aulas 24–29 com os exercícios e tarefas diárias correspondentes (sem soluções expostas).

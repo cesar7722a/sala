@@ -36,3 +36,12 @@ Esta directoria contém as **tarefas diárias de consolidação técnica** para 
 - **Semana 05: Bases de Dados Relacionais e ORM (PostgreSQL & Prisma)**
   - [`semana-05/aula-22.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-05/aula-22.md): 15 Exercícios de `schema.prisma`, Relações `1:N`/`N:N`, Enums, Índices e Migrações PostgreSQL.
   - [`semana-05/aula-23.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-05/aula-23.md): 15 Exercícios de Prisma Client, `select`/`include`, Prevenção N+1 e `PrismaCoursesRepository`.
+
+### Fase 3: Bases de Dados e Validação
+- **Semana 06: Validação de Dados e Tratamento Consistente de Erros**
+  - [`semana-06/aula-24.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-06/aula-24.md): 15 Exercícios de Validação em *runtime*, Zod, `safeParse` e `z.infer`.
+  - [`semana-06/aula-25.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-06/aula-25.md): 15 Exercícios de Schemas Compostos, `.refine()` / `.superRefine()`, `z.coerce` e `.transform()`.
+  - [`semana-06/aula-26.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-06/aula-26.md): 15 Exercícios de Middleware `validateRequest`, `res.locals.validated` e `ValidationError` no Express 5.
+  - [`semana-06/aula-27.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-06/aula-27.md): 15 Exercícios de Paginação Defensiva, Ordenação Segura e Pesquisa com Prisma 7.
+  - [`semana-06/aula-28.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-06/aula-28.md): 15 Exercícios de Contrato de Erro Uniforme, RFC 7807 e Sanitização.
+  - [`semana-06/aula-29.md`](file:///home/cesar-antonio/Documentos/projectos/nodejs-backend-roadmap/tarefas/semana-06/aula-29.md): 15 Exercícios de Integração de Ponta a Ponta e Verificação com `curl`.

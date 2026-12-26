@@ -1,0 +1,143 @@
+# Tarefas Diárias — Aula 25: Schemas Compostos, Refinamentos, Coerção e Transformações
+
+- **Semana:** Semana 06 — Validação de Dados e Tratamento Consistente de Erros
+- **Objectivo:** Treinar composição de schemas, validações cruzadas, `z.coerce` e `.transform()`.
+- **Regra:** marca `[x]` apenas depois de executares o código e verificado o resultado.
+
+---
+
+# 🟢 Nível 1 — Fundamentos (1–5)
+
+## Tarefa 01 — Array de strings
+
+**Objectivo:** Validar listas com `z.array()`.
+
+**Enunciado:** Cria `tagsSchema = z.array(z.string().trim().min(1)).min(1).max(10)` e testa `[]`, `["  ", "node"]` e `["backend", "typescript"]`.
+
+- [ ] Concluído
+
+## Tarefa 02 — `.partial()` para `PATCH`
+
+**Objectivo:** Derivar um schema de actualização.
+
+**Enunciado:** A partir de `createCourseBodySchema`, deriva `updateCourseBodySchema` com `.partial()` e escreve o tipo inferido.
+
+- [ ] Concluído
+
+## Tarefa 03 — Comportamento de `z.coerce.number()`
+
+**Objectivo:** Prever a conversão antes da validação.
+
+**Enunciado:** Testa `z.coerce.number().safeParse` com `"42"`, `""`, `"abc"` e `"1e309"`; anota o resultado de cada um antes de executar.
+
+**Dica de arranque:**`Number("") === 0`, `Number("abc") === NaN`, `Number("1e309") === Infinity`.
+
+- [ ] Concluído
+
+## Tarefa 04 — Limites defensivos de `limit`
+
+**Objectivo:** Proteger a paginação.
+
+**Enunciado:** Define `limitSchema = z.coerce.number().int().min(1).max(20).default(5)` e testa `undefined`, `"10"`, `"0"`, `"21"` e `"2.5"`.
+
+- [ ] Concluído
+
+## Tarefa 05 — Primeiro `.refine()`
+
+**Objectivo:** Adicionar uma regra de negócio simples.
+
+**Enunciado:** Cria `durationSchema = z.coerce.number().int().refine((n) => n >= 60, { message: "A aula deve durar pelo menos 60 segundos." })` e testa `30` e `600`.
+
+- [ ] Concluído
+
+---
+
+# 🟡 Nível 2 — Aplicação (6–10)
+
+## Tarefa 06 — `.superRefine()` entre dois campos
+
+**Objectivo:** Associar o erro ao campo certo.
+
+**Enunciado:** Cria `priceRangeSchema` com `minPrice` e `maxPrice` opcionais e usa `.superRefine()` para adicionar um erro em `path: ["maxPrice"]` quando `minPrice > maxPrice`.
+
+**Dica de arranque:** `ctx.addIssue({ code: "custom", path: ["maxPrice"], message: "..." })`.
+
+- [ ] Concluído
+
+## Tarefa 07 — `.transform()` para `Date`
+
+**Objectivo:** Entregar dados já convertidos ao Service.
+
+**Enunciado:** Cria `isoDateSchema` que valide uma string ISO e a transforme em `Date`; confirma que `z.infer<typeof isoDateSchema>` é `Date`.
+
+- [ ] Concluído
+
+## Tarefa 08 — Política de chaves desconhecidas
+
+**Objectivo:** Comparar as três estratégias.
+
+**Enunciado:** Aplica o objecto `{ title: "Curso", isPublished: true }` a um schema sem `.strict()` (strip padrão), a um com `.strict()` e a um com `.passthrough()`; regista as três saídas.
+
+- [ ] Concluído
+
+## Tarefa 09 — Enum de ordenação
+
+**Objectivo:** Bloquear ordenação arbitrária via query.
+
+**Enunciado:** Define `sortBySchema = z.enum(["createdAt", "title", "price"])` e `sortOrderSchema = z.enum(["asc", "desc"])`, testando `"email"` como entrada inválida.
+
+- [ ] Concluído
+
+## Tarefa 10 — Schema de `Lesson`
+
+**Objectivo:** Validar a criação de uma aula.
+
+**Enunciado:** Cria `createLessonBodySchema` com `title` (3–120), `durationSeconds` (coerção, inteiro 60–21600), `order` (inteiro >= 0) e `courseId` (UUID), com `.strict()`.
+
+**Dica de arranque:** ver `model Lesson` em `prisma/schema.prisma:45-57`.
+
+- [ ] Concluído
+
+---
+
+# 🔴 Nível 3 — Contexto Corporativo (11–15)
+
+## Tarefa 11 — Query de listagem de aulas
+
+**Objectivo:** Validar `GET /api/v1/courses/:courseId/lessons`.
+
+**Enunciado:** Cria `listLessonsQuerySchema` com `page` (default 1), `limit` (default 10, máx. 50), `sortBy` (`"order" | "durationSeconds" | "createdAt"`) e `sortOrder` (`"asc" | "desc"`), com `.strict()`.
+
+- [ ] Concluído
+
+## Tarefa 12 — Schema de `Review`
+
+**Objectivo:** Combinar validação de intervalo, texto e relações.
+
+**Enunciado:** Cria `createReviewBodySchema` com `rating` (inteiro 1–5), `comment` (5–500, sem ser só espaços), `studentId` e `courseId` (UUID), usando `.superRefine()` para o comentário.
+
+- [ ] Concluído
+
+## Tarefa 13 — `PATCH` obrigando a pelo menos um campo
+
+**Objectivo:** Evitar actualizações vazias.
+
+**Enunciado:** Deriva `updateLessonBodySchema` com `.partial()` e adiciona `.refine((data) => Object.keys(data).length > 0, { message: "..." })`.
+
+- [ ] Concluído
+
+## Tarefa 14 — Ordem das transformações
+
+**Objectivo:** Verificar o tipo inferido após encadeamento.
+
+**Enunciado:** Cria `z.string().trim().transform((s) => Number(s)).refine((n) => n > 0)` e documenta o tipo inferido e a ordem em que cada passo executa.
+
+- [ ] Concluído
+
+## Tarefa 15 — Schema de `Enrollment`
+
+**Objectivo:** Reflectir a chave composta do Prisma.
+
+**Enunciado:** Cria `createEnrollmentBodySchema` com `courseId` e `studentId` UUID e explica por que `@@unique([courseId, studentId])` em `prisma/schema.prisma:97` torna a validação de duplicados uma responsabilidade partilhada com a base de dados.
+
+- [ ] Concluído
