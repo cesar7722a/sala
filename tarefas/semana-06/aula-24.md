@@ -40,7 +40,7 @@
 
 **Enunciado:** Chama `titleSchema.safeParse("Node.js")` e `titleSchema.safeParse("ab")` e imprime `success` e, na falha, `error.issues[0].message`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 05 — `parse()` vs `safeParse()`
 
