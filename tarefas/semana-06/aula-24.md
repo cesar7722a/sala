@@ -32,7 +32,7 @@
 
 **Enunciado:** Infere `export type CourseTitle = z.infer<typeof titleSchema>` e confirma que é atribuível a `string` mas não a `number`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 04 — `safeParse()` com sucesso e falha
 
