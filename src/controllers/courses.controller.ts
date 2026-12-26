@@ -1,8 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import type { CoursesService } from "../services/courses.service.js";
 import { AppError } from "../errors/AppError.js";
-import { prisma } from "../lib/prisma.js";
-
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
 
