@@ -1,4 +1,4 @@
-# Tarefas Diárias — Aula 24: Validação em *Runtime* e Primeiros Schemas com Zod
+# Tarefas Diárias — Aula 24: Validação em _Runtime_ e Primeiros Schemas com Zod
 
 - **Semana:** Semana 06 — Validação de Dados e Tratamento Consistente de Erros
 - **Objectivo:** Fixar a sintaxe base do Zod, `safeParse()`, mensagens personalizadas e inferência de DTOs.
@@ -14,7 +14,7 @@
 
 **Enunciado:** Executa `npm install zod` e confirma `import { z } from "zod";` num ficheiro `.ts` sem erro de compilação. Explica com uma frase o que acontece se o import falhar.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 02 — Primeiro schema de texto
 
