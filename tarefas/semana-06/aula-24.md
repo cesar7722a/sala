@@ -109,7 +109,7 @@ default() definir um valor para um campo
 
 **Dica de arranque:** o `id` de `Course` em `prisma/schema.prisma:28` é `@default(uuid())`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 10 — Enum de nível
 

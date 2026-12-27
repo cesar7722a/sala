@@ -14,10 +14,7 @@ export const createCourseBodySchema = z
       .string({ message: "A descrição deve ser um string" })
       .trim()
       .max(1000, { message: "A descricao deve ter no maximo 1000 caracteres" }),
-    instructorId: z
-      .string({ message: "O id deve ser uma string" })
-      .trim()
-      .min(6),
+    instructorId: z.uuid().trim().min(6),
   })
   .strict();
 
