@@ -47,8 +47,9 @@
 **Objectivo:** Saber quando cada um lança excepção.
 
 **Enunciado:** Executa `titleSchema.parse("ab")` dentro de `try/catch` e regista o nome da excepção apanhada; explica a diferença face a `safeParse()`.
+o parce devolve o objecto se for sucesso e se tiver um erro delvove um excepcao ZodError ja o safeParce retorna um resultado que podemos analizar
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
@@ -62,7 +63,22 @@
 
 **Dica de arranque:** `z.string().min(3)` e `z.email()` (Zod v4) ou `z.string().email()` (v3).
 
-- [ ] Concluído
+`import { z } from "zod";
+
+const instructorBodySchemaDTO = z
+.object({
+nome: z
+.string({ message: "O nome deve ser uma string" })
+.trim()
+.min(3, { message: "o nome ceve ter no minimo tres caracteres" }),
+email: z.email({ message: "Deve ser uma email valido" }),
+})
+.strict();
+
+export type InstructorDTO = z.infer<typeof instructorBodySchemaDTO>;
+`
+
+- [x] Concluído
 
 ## Tarefa 07 — Ordem de `.trim()`
 
