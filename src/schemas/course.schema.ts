@@ -15,6 +15,10 @@ export const createCourseBodySchema = z
       .trim()
       .max(1000, { message: "A descricao deve ter no maximo 1000 caracteres" }),
     instructorId: z.uuid().trim().min(6),
+    level: z
+      .enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"])
+      .default("BEGINNER")
+      .optional(),
   })
   .strict();
 

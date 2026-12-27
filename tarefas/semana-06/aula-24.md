@@ -131,7 +131,7 @@ default() definir um valor para um campo
 
 **Enunciado:** Cria `createCourseBodySchema` com `title` (3–120), `description` (opcional, máx. 1000), `price` (número positivo, máx. 9999.99), `instructorId` (UUID) e `level` (`courseLevelSchema` com default `BEGINNER`), usando `.strict()`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 12 — Mapa de `issues`
 
