@@ -86,7 +86,9 @@ export type InstructorDTO = z.infer<typeof instructorBodySchemaDTO>;
 
 **Enunciado:** Testa `z.string().trim().min(3)` com `"  Ab  "` e `"  Ana  "` e explica por que o primeiro falha.
 
-- [ ] Concluído
+o primiero valia porque nao cumpri com a quantidade minima de caracteres.
+
+- [x] Concluído
 
 ## Tarefa 08 — `optional()`, `nullable()` e `default()`
 
