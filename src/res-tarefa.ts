@@ -1,27 +1,35 @@
 import { z } from "zod";
 
-const courseSchema = z.object({
-  title: z.string(),
-  price: z.number("deve ser um numero"),
-  instructorId: z.uuid().trim().min(6),
-});
+// const courseSchema = z.object({
+//   title: z.string(),
+//   price: z.number("deve ser um numero"),
+//   instructorId: z.uuid().trim().min(6),
+// });
 
-const result = courseSchema.safeParse({
-  title: "node js",
-  price: 12345,
-  instructorId: "qw949209230932",
-});
+// const result = courseSchema.safeParse({
+//   title: "node js",
+//   price: 12345,
+//   instructorId: "qw949209230932",
+// });
 
-if (!result.success) {
-  console.log(result.error.issues);
-}
+// if (!result.success) {
+//   console.log(result.error.issues);
+// }
 
-console.log(result.data);
+// console.log(result.data);
 
-const novoResult = courseSchema.parse({
-  title: "node js",
-  price: 12345,
-  instructorId: "qw94920923093",
-});
+// const novoResult = courseSchema.parse({
+//   title: "node js",
+//   price: 12345,
+//   instructorId: "qw94920923093",
+// });
 
-console.log(novoResult);
+// console.log(novoResult);
+
+const courseLevelSchema = z
+  .enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"])
+  .default("BEGINNER");
+
+const leve = courseLevelSchema.safeParse("INTERMEDIATE");
+
+console.log(leve);

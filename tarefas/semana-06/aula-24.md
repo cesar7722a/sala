@@ -119,7 +119,7 @@ default() definir um valor para um campo
 
 **Dica de arranque:** consulta `enum CourseLevel` em `prisma/schema.prisma:10-14`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
