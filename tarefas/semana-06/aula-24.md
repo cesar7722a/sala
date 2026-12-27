@@ -95,8 +95,11 @@ o primiero valia porque nao cumpri com a quantidade minima de caracteres.
 **Objectivo:** Distinguir os três modificadores.
 
 **Enunciado:** Cria três schemas com um campo `description` usando cada modificador e escreve o tipo inferido por `z.infer` para cada um.
+optional torna um campo opcional isso quer dizer que um campo pode estar como nao estar
+nullable() diz que um campo pode receber null mas nao o torna opcional
+default() definir um valor para um campo
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 09 — Validação de UUID
 
