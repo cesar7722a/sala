@@ -6,14 +6,22 @@ const courseSchema = z.object({
   instructorId: z.string(),
 });
 
-const result = courseSchema.safeParse({
+// const result = courseSchema.safeParse({
+//   title: "node js",
+//   price: "12345",
+//   instructorId: "qw949209230932",
+// });
+
+// if (!result.success) {
+//   console.log(result.error.issues);
+// }
+
+//console.log(result.data);
+
+const novoResult = courseSchema.parse({
   title: "node js",
   price: "12345",
   instructorId: "qw949209230932",
 });
 
-if (!result.success) {
-  console.log(result.error.issues);
-}
-
-console.log(result.data);
+console.log(novoResult);
