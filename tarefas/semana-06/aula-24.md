@@ -156,8 +156,14 @@ o maio dos problemas é que o contrato escrito a mao pode não acompanhar o shem
 **Objectivo:** Confirmar que `.strict()` protege a criação.
 
 **Enunciado:** Testa `createCourseBodySchema.safeParse({ ...dadosValidos, isPublished: true })` e regista o `path` do erro produzido.
+{
+code: 'unrecognized_keys',
+keys: [ 'isPublished' ],
+path: [],
+message: 'Unrecognized key: "isPublished"'
+}
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 15 — Pequeno harness de validação
 

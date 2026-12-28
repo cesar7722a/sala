@@ -1,15 +1,18 @@
 import { z } from "zod";
 
-const courseSchema = z.object({
-  title: z.string(),
-  price: z.number("deve ser um numero"),
-  instructorId: z.uuid().trim().min(6),
-});
+const courseSchema = z
+  .object({
+    title: z.string(),
+    price: z.number("deve ser um numero"),
+    instructorId: z.uuid().trim().min(6),
+  })
+  .strict();
 
 const result = courseSchema.safeParse({
   title: "node js",
   price: "12345",
   instructorId: "qw949209230932",
+  isPublished: true,
 });
 
 if (!result.success) {
