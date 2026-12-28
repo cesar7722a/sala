@@ -139,7 +139,7 @@ default() definir um valor para um campo
 
 **Enunciado:** Com uma entrada inválida que falhe em pelo menos 3 campos, percorre `error.issues` e imprime `issue.path.join(".")` seguido de `issue.message`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 13 — Comparar com o DTO actual
 
@@ -147,7 +147,9 @@ default() definir um valor para um campo
 
 **Enunciado:** Abre `src/types/course.types.ts` e lista as diferenças entre `CreateCourseDTO` e o schema da Tarefa 11 (atenção ao tipo de `price` e aos campos opcionais).
 
-- [ ] Concluído
+o maio dos problemas é que o contrato escrito a mao pode não acompanhar o shema e nos schemas temos restricões de campos caracteres minimos e maximos para cada campo
+
+- [x] Concluído
 
 ## Tarefa 14 — Bloqueio de Mass Assignment
 
