@@ -8,19 +8,19 @@
 
 ## 1. Tema
 
-Por que razão o Backend nunca confia nos dados recebidos do cliente e como construir o primeiro contrato de validação em *runtime* com Zod, inferindo tipos TypeScript a partir do próprio schema.
+Por que razão o Backend nunca confia nos dados recebidos do cliente e como construir o primeiro contrato de validação em _runtime_ com Zod, inferindo tipos TypeScript a partir do próprio schema.
 
 ## 2. Objectivos de Aprendizagem
 
-- [ ] Explicar a diferença entre validação em tempo de compilação (TypeScript) e validação em *runtime* (Zod).
-- [ ] Identificar a fronteira de confiança de uma API REST (`body`, `query`, `params`, `headers`).
-- [ ] Criar schemas Zod com mensagens de erro personalizadas em português.
-- [ ] Utilizar `safeParse()` e `parse()` com discernimento e inferir DTOs com `z.infer<typeof schema>`.
-- [ ] Integrar um schema no fluxo `Controller → Service` da Plataforma de Vídeo-Aulas sem duplicar tipos manualmente.
+- [x] Explicar a diferença entre validação em tempo de compilação (TypeScript) e validação em _runtime_ (Zod).
+- [x] Identificar a fronteira de confiança de uma API REST (`body`, `query`, `params`, `headers`).
+- [x] Criar schemas Zod com mensagens de erro personalizadas em português.
+- [x] Utilizar `safeParse()` e `parse()` com discernimento e inferir DTOs com `z.infer<typeof schema>`.
+- [x] Integrar um schema no fluxo `Controller → Service` da Plataforma de Vídeo-Aulas sem duplicar tipos manualmente.
 
 ## 3. Pré-requisitos
 
-- Conhecimentos de TypeScript estrito (`strict: true`, *type guards*, uniões discriminadas) e Express 5 (Semana 03).
+- Conhecimentos de TypeScript estrito (`strict: true`, _type guards_, uniões discriminadas) e Express 5 (Semana 03).
 - Padrão Controller-Service-Repository, DTOs e `AppError` (Semana 04).
 - Modelo `Course` com `price Decimal`, `level CourseLevel` e `instructorId String` em `prisma/schema.prisma` (Semana 05).
 - Dependência `zod` instalada no projecto (`npm install zod`); durante a Semana 6 trabalhamos com a API moderna do Zod (v4), assinalando quando uma forma é equivalente à v3.
@@ -33,12 +33,12 @@ O TypeScript desaparece após a compilação: `req.body` chega ao Express como `
 
 Todo o dado que cruza a fronteira HTTP deve ser tratado como hostil até prova em contrário:
 
-| Origem | Exemplo de risco | Validação necessária |
-| --- | --- | --- |
-| `req.body` | `price: "abc"`, `price: -50`, campos extra `isPublished: true` | Tipos, intervalos, lista branca de campos |
-| `req.query` | `limit=999999999`, `page=-1`, `orderBy=id; DROP TABLE` | Coerção, limites, enum de ordenação |
-| `req.params` | `id=../../etc/passwd`, UUID malformado | Formato UUID/identificador |
-| `req.headers` | `x-admin-key` ausente ou inválido | Presença e formato (autenticação nas Semanas 07–08) |
+| Origem        | Exemplo de risco                                               | Validação necessária                                |
+| ------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `req.body`    | `price: "abc"`, `price: -50`, campos extra `isPublished: true` | Tipos, intervalos, lista branca de campos           |
+| `req.query`   | `limit=999999999`, `page=-1`, `orderBy=id; DROP TABLE`         | Coerção, limites, enum de ordenação                 |
+| `req.params`  | `id=../../etc/passwd`, UUID malformado                         | Formato UUID/identificador                          |
+| `req.headers` | `x-admin-key` ausente ou inválido                              | Presença e formato (autenticação nas Semanas 07–08) |
 
 ### 4.2 O ciclo de um schema Zod
 
@@ -52,7 +52,7 @@ Um schema é uma **descrição executável do contrato**:
 
 `schema.parse(input)` lança `ZodError` em caso de falha; `safeParse()` nunca lança e é a forma preferida em middlewares, porque permite controlar o status e o formato da resposta sem excepções inesperadas.
 
-### 4.3 Por que *single source of truth*?
+### 4.3 Por que _single source of truth_?
 
 Se o DTO for escrito à mão e o schema também, qualquer alteração (ex. tornar `description` opcional) exige duas edições e abre margem para divergência. Com `z.infer`, o schema é a única fonte de verdade: mudar o schema actualiza automaticamente o tipo em todo o projecto.
 
@@ -78,7 +78,7 @@ export type CreateCourseDTO = z.infer<typeof createCourseBodySchema>;
 
 **Passo 3: Anatomia dos parâmetros e retornos**
 
-- `z.object({...})` — por defeito **remove** chaves não declaradas (*strip*), o que já bloqueia Mass Assignment no corpo; `.strict()` torna chaves desconhecidas um erro explícito.
+- `z.object({...})` — por defeito **remove** chaves não declaradas (_strip_), o que já bloqueia Mass Assignment no corpo; `.strict()` torna chaves desconhecidas um erro explícito.
 - `z.string().min(3).max(120)` — encadeia restrições; cada uma pode receber `{ message: "..." }`.
 - `z.uuid()` — valida o formato UUID (no Zod v3 equivalente: `z.string().uuid()`).
 - `z.number().positive()` — rejeita `NaN`, `Infinity`, zero e negativos.
@@ -119,13 +119,17 @@ export const createCourseBodySchema = z
     description: z
       .string()
       .trim()
-      .max(1000, { message: "A descrição não pode ultrapassar 1000 caracteres." })
+      .max(1000, {
+        message: "A descrição não pode ultrapassar 1000 caracteres.",
+      })
       .optional(),
     price: z
       .number({ message: "O preço deve ser um número." })
       .positive({ message: "O preço deve ser maior que zero." })
       .max(9999.99, { message: "O preço máximo é 9999.99." }),
-    instructorId: z.uuid({ message: "O identificador do instrutor é inválido." }),
+    instructorId: z.uuid({
+      message: "O identificador do instrutor é inválido.",
+    }),
     level: courseLevelSchema.default("BEGINNER"),
   })
   .strict();
@@ -177,9 +181,9 @@ Modela um schema `createLessonBodySchema` para `Lesson` (`title`, `durationSecon
 
 ## 10. Aplicação no Projecto da Empresa
 
-- Inspecciona `src/routes/courses.routes.ts` e `src/controllers/courses.controller.ts`: identifica que campos de `req.body` aceites hoje não têm validação em *runtime*.
+- Inspecciona `src/routes/courses.routes.ts` e `src/controllers/courses.controller.ts`: identifica que campos de `req.body` aceites hoje não têm validação em _runtime_.
 - Compara `CreateCourseDTO` em `src/types/course.types.ts` com o schema criado nesta aula: que divergências encontras?
-- *(Não registar credenciais nem código confidencial da empresa neste repositório.)*
+- _(Não registar credenciais nem código confidencial da empresa neste repositório.)_
 
 ## 11. Dúvidas e Dificuldades
 
@@ -188,13 +192,13 @@ Modela um schema `createLessonBodySchema` para `Lesson` (`title`, `durationSecon
 
 ## 12. O que Aprendi
 
-- [ ] Fronteira de confiança: TypeScript não valida dados externos em *runtime*.
-- [ ] `safeParse()` devolve `{ success, data }` ou `{ success: false, error.issues }`.
-- [ ] `z.infer<typeof schema>` elimina a duplicação entre contrato e tipo.
-- [ ] `.strict()` / *strip* protegem contra campos não autorizados.
+- [x] Fronteira de confiança: TypeScript não valida dados externos em _runtime_.
+- [x] `safeParse()` devolve `{ success, data }` ou `{ success: false, error.issues }`.
+- [x] `z.infer<typeof schema>` elimina a duplicação entre contrato e tipo.
+- [x] `.strict()` / _strip_ protegem contra campos não autorizados.
 
 ## 13. Critérios de Conclusão
 
-- [ ] Todos os exemplos de código foram executados e compreendidos.
-- [ ] Os exercícios práticos e o desafio individual foram concluídos.
-- [ ] Os conceitos foram documentados de forma clara.
+- [x] Todos os exemplos de código foram executados e compreendidos.
+- [x] Os exercícios práticos e o desafio individual foram concluídos.
+- [x] Os conceitos foram documentados de forma clara.
