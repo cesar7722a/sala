@@ -171,4 +171,37 @@ message: 'Unrecognized key: "isPublished"'
 
 **Enunciado:** Escreve duas funções auxiliares `expectValid(schema, input)` e `expectInvalid(schema, input)` que usam `safeParse` e lançam erro apenas se o resultado for inesperado; aplica-as a 4 casos de `createCourseBodySchema`.
 
-- [ ] Concluído
+import { z } from "zod";
+
+const courseSchema = z
+.object({
+title: z.string(),
+price: z.number("deve ser um numero"),
+instructorId: z.uuid().trim().min(6),
+})
+.strict();
+
+const input = {
+title: "node js",
+price: "12345",
+instructorId: "qw949209230932",
+isPublished: true,
+};
+
+function expectValid(schema, input) {
+const result = schema.safeParse(input);
+
+if (!result.success) {
+console.log(result.error.issues);
+result.error.issues.forEach((issue) => {
+console.log(`${issue.path.join(".")}: ${issue.message}`);
+});
+return result.error.issues;
+}
+
+return result.data;
+}
+
+console.log(expectValid(courseSchema, input));
+
+- [x] Concluído

@@ -8,21 +8,28 @@ const courseSchema = z
   })
   .strict();
 
-const result = courseSchema.safeParse({
+const input = {
   title: "node js",
   price: "12345",
   instructorId: "qw949209230932",
   isPublished: true,
-});
+};
 
-if (!result.success) {
-  console.log(result.error.issues);
-  result.error.issues.forEach((issue) => {
-    console.log(`${issue.path.join(".")}: ${issue.message}`);
-  });
-}
+// const result = courseSchema.safeParse({
+//   title: "node js",
+//   price: "12345",
+//   instructorId: "qw949209230932",
+//   isPublished: true,
+// });
 
-console.log(result.data);
+// if (!result.success) {
+//   console.log(result.error.issues);
+//   result.error.issues.forEach((issue) => {
+//     console.log(`${issue.path.join(".")}: ${issue.message}`);
+//   });
+// }
+
+// console.log(result.data);
 
 // const novoResult = courseSchema.parse({
 //   title: "node js",
@@ -32,10 +39,26 @@ console.log(result.data);
 
 // console.log(novoResult);
 
-const courseLevelSchema = z
-  .enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"])
-  .default("BEGINNER");
+//const courseLevelSchema = z
+//  .enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"])
+//  .default("BEGINNER");
 
-const leve = courseLevelSchema.safeParse("INTERMEDIATE");
+//const leve = courseLevelSchema.safeParse("INTERMEDIATE");
 
-console.log(leve);
+//console.log(leve);
+
+function expectValid(schema, input) {
+  const result = schema.safeParse(input);
+
+  if (!result.success) {
+    console.log(result.error.issues);
+    result.error.issues.forEach((issue) => {
+      console.log(`${issue.path.join(".")}: ${issue.message}`);
+    });
+    return result.error.issues;
+  }
+
+  return result.data;
+}
+
+console.log(expectValid(courseSchema, input));
