@@ -5,7 +5,6 @@ import { makeCoursesController } from "../repositories/factories/courses.factory
 const coursesController = makeCoursesController();
 const coursesRouter = Router();
 
-coursesRouter.get("/featured", coursesController.featured);
 coursesRouter.get("/title", coursesController.findCourseByTitle);
 coursesRouter.get("/pagination", coursesController.courseWithPaginated);
 coursesRouter.get("/", coursesController.list);

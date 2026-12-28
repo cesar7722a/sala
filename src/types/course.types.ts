@@ -1,3 +1,6 @@
+import z from "zod";
+import { createCourseBodySchema } from "../schemas/course.schema.js";
+
 export interface Course {
   id: string;
   title: string;
@@ -8,12 +11,7 @@ export interface Course {
   updatedAt: Date;
 }
 
-export interface CreateCourseDTO {
-  title: string;
-  price: number;
-  instructorId: string;
-  description?: string;
-}
+export type CreateCourseDTO = z.infer<typeof createCourseBodySchema>;
 
 export interface ListCoursesQueryDTO {
   search?: string;

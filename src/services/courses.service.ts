@@ -17,55 +17,7 @@ export class CoursesService {
     private readonly instructorRepository: IInstructorRepostory,
   ) {}
 
-  async listCourses(
-    query: ListCoursesQueryDTO,
-  ): Promise<PaginatedResult<Course>> {
-    const { search, minPrice, maxPrice } = query;
-
-    if (
-      minPrice !== undefined &&
-      maxPrice !== undefined &&
-      minPrice > maxPrice
-    ) {
-      throw new AppError(
-        "O preço mínimo não pode ser superior ao preço máximo!",
-        400,
-      );
-    }
-
-    const page = Math.max(1, query.page || 1);
-    const limit = Math.min(20, Math.max(1, query.limit || 5));
-
-    let filtered = await this.coursesRepository.findAll();
-
-    if (search) {
-      const normalized = search.toLowerCase();
-      filtered = filtered.filter((c) =>
-        c.title.toLowerCase().includes(normalized),
-      );
-    }
-
-    if (minPrice !== undefined && !Number.isNaN(minPrice)) {
-      filtered = filtered.filter((c) => Number(c.price) >= minPrice);
-    }
-
-    if (maxPrice !== undefined && !Number.isNaN(maxPrice)) {
-      filtered = filtered.filter((c) => Number(c.price) <= maxPrice);
-    }
-
-    const startIndex = (page - 1) * limit;
-    const paginatedData = filtered.slice(startIndex, startIndex + limit);
-
-    return {
-      page,
-      limit,
-      totalItems: filtered.length,
-      totalPages: Math.ceil(filtered.length / limit),
-      data: paginatedData,
-    };
-  }
-
-  async getFeaturedCourses(): Promise<Course[]> {
+  async listCourses(): Promise<Course[]> {
     return await this.coursesRepository.findAll();
   }
 

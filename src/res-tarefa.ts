@@ -8,6 +8,8 @@ const courseSchema = z
   })
   .strict();
 
+export type CreateCOurseDTO = z.infer<typeof courseSchema>;
+
 const input = {
   title: "node js",
   price: "12345",
@@ -47,7 +49,7 @@ const input = {
 
 //console.log(leve);
 
-function expectValid(schema, input) {
+function expectValid(schema, input: CreateCOurseDTO) {
   const result = schema.safeParse(input);
 
   if (!result.success) {

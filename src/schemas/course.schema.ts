@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { string, z } from "zod";
 
 export const createCourseBodySchema = z
   .object({
@@ -13,13 +13,40 @@ export const createCourseBodySchema = z
     description: z
       .string({ message: "A descrição deve ser um string" })
       .trim()
-      .max(1000, { message: "A descricao deve ter no maximo 1000 caracteres" }),
-    instructorId: z.uuid().trim().min(6),
-    level: z
-      .enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"])
-      .default("BEGINNER")
+      .max(1000, { message: "A descricao deve ter no maximo 1000 caracteres" })
       .optional(),
+    instructorId: z.uuid().trim().min(6),
+    level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]).default("BEGINNER"),
   })
   .strict();
 
-export type CreateCourseDTO = z.infer<typeof createCourseBodySchema>;
+export const courseParamsIdSchema = z
+  .object({
+    id: z.uuid(),
+  })
+  .strict();
+
+export const coursePublishedBodySchema = z
+  .object({
+    isPublished: z.boolean(),
+  })
+  .strict();
+
+export const paginstionSchemas = z
+  .object({
+    page: z.coerce
+      .number({ message: "A page deve ser um numero valido" })
+      .positive()
+      .min(1)
+      .default(1),
+    limit: z.coerce
+      .number({ message: " O limit deve ser um numero" })
+      .positive(),
+  })
+  .strict();
+
+export const courseByTitleSchema = z.object({
+  title: z
+    .string({ message: "O titulo deve ser uma string" })
+    .min(3, { message: "O titulo deve ter no minimo 3 caractere" }),
+});

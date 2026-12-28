@@ -1,59 +1,56 @@
 import type { NextFunction, Request, Response } from "express";
 import type { CoursesService } from "../services/courses.service.js";
-import { AppError } from "../errors/AppError.js";
+import { validation } from "../schemas/ultis/valdation-schemas.js";
+import {
+  courseByTitleSchema,
+  courseParamsIdSchema,
+  coursePublishedBodySchema,
+  createCourseBodySchema,
+  paginstionSchemas,
+} from "../schemas/course.schema.js";
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
 
-  list = async (req: Request, res: Response) => {
-    const search =
-      typeof req.query.search === "string" ? req.query.search : undefined;
-    const minPrice = req.query.minPrice
-      ? Number(req.query.minPrice)
-      : undefined;
-    const maxPrice = req.query.maxPrice
-      ? Number(req.query.maxPrice)
-      : undefined;
-    const page = Number(req.query.page) || 1;
-    const limit = Number(req.query.limit) || 5;
-
-    const result = await this.coursesService.listCourses({
-      search,
-      minPrice,
-      maxPrice,
-      page,
-      limit,
-    });
-
-    return res.status(200).json({ success: true, ...result });
+  list = async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await this.coursesService.listCourses();
+      res.status(200).json({ success: true, result });
+    } catch (error) {
+      next(error);
+    }
   };
 
-  featured = async (_req: Request, res: Response) => {
-    const data = await this.coursesService.getFeaturedCourses();
-    return res.status(200).json({ success: true, data });
-  };
+  getById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = validation(courseParamsIdSchema, req.params);
 
-  getById = async (req: Request, res: Response) => {
-    const id = String(req.params.id);
-    const course = await this.coursesService.getCourseById(id);
-    return res.status(200).json({ success: true, data: course });
+      if (!result.success) {
+        return res.status(400).json({
+          message: "Identificador inválido",
+          errors: result.error.issues,
+        });
+      }
+
+      const { id } = result.data;
+      const course = await this.coursesService.getCourseById(id);
+      return res.status(200).json({ success: true, data: course });
+    } catch (error) {
+      next(error);
+    }
   };
 
   create = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { title, price, instructorId } = req.body;
+      const result = validation(createCourseBodySchema, req.body);
 
-      if (!title || typeof price !== "number" || !instructorId) {
-        throw new AppError(
-          "Campos obrigatórios inválidos: 'title' (string), 'price' (number) e 'instructorId' (number) são necessários.",
-          400,
-        );
+      if (!result.success) {
+        return res.status(400).json({
+          message: "Identificador inválido",
+          errors: result.error.issues,
+        });
       }
 
-      const newCourse = await this.coursesService.createCourse({
-        title,
-        price,
-        instructorId,
-      });
+      const newCourse = await this.coursesService.createCourse(result.data);
 
       return res.status(201).json({ success: true, data: newCourse });
     } catch (error) {
@@ -63,7 +60,16 @@ export class CoursesController {
 
   delete = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const id = String(req.params.id);
+      const result = validation(courseParamsIdSchema, req.params);
+
+      if (!result.success) {
+        return res.status(400).json({
+          message: "Identificador inválido",
+          errors: result.error.issues,
+        });
+      }
+
+      const { id } = result.data;
       await this.coursesService.deleteCourse(id);
       return res.status(204).send();
     } catch (error) {
@@ -73,7 +79,25 @@ export class CoursesController {
 
   published = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const id = String(req.params.id);
+      const result = validation(courseParamsIdSchema, req.params);
+      const resultBody = validation(coursePublishedBodySchema, req.body);
+
+      if (!result.success) {
+        return res.status(400).json({
+          message: "Identificador inválido",
+          errors: result.error.issues,
+        });
+      }
+
+      if (!resultBody.success) {
+        return res.status(400).json({
+          message: "Identificador inválido",
+          errors: resultBody.error.issues,
+        });
+      }
+
+      const { id } = result.data;
+
       const { isPublished } = req.body;
 
       const course = await this.coursesService.publishedCourse(isPublished, id);
@@ -90,7 +114,16 @@ export class CoursesController {
     next: NextFunction,
   ) => {
     try {
-      const { page, limit } = req.query;
+      const result = validation(paginstionSchemas, req.query);
+
+      if (!result.success) {
+        return resp.status(400).json({
+          message: "Identificador inválido",
+          errors: result.error.issues,
+        });
+      }
+
+      const { page, limit } = result.data;
 
       const skip = (Number(page) - 1) * Number(limit);
 
@@ -111,9 +144,22 @@ export class CoursesController {
     next: NextFunction,
   ) => {
     try {
-      const search = String(req.query.search);
+      const { search } = req.query;
 
-      const course = await this.coursesService.findCourseByTitle(search);
+      const result = validation(courseByTitleSchema, {
+        title: search,
+      });
+
+      if (!result.success) {
+        return resp.status(400).json({
+          message: "Título inválido",
+          errors: result.error.issues,
+        });
+      }
+
+      const { title } = result.data;
+
+      const course = await this.coursesService.findCourseByTitle(title);
       resp.status(200).json({ sucesso: true, course });
     } catch (error) {
       next(error);
