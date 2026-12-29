@@ -82,3 +82,26 @@ export const courseOfferSchema = z
       });
     }
   });
+
+const priceSchemas = z.preprocess(
+  (valor) => valor !== "",
+  z.coerce.number().nonnegative().optional(),
+);
+
+export const courseQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(10),
+    minPrice: priceSchemas,
+    maxPrice: priceSchemas,
+  })
+  .refine(
+    (data) =>
+      data.minPrice !== undefined &&
+      data.maxPrice !== undefined &&
+      data.minPrice <= data.maxPrice,
+    {
+      message: "maxPrice deve ser maior ou igual a minPrice",
+      path: ["maxPrice"],
+    },
+  );
