@@ -75,15 +75,60 @@ const updateCourseBodySchema = courseSchema.partial()
 { success: false, error: [Getter/Setter] }
 { success: false, error: [Getter/Setter] }
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 04 — Limites defensivos de `limit`
 
 **Objectivo:** Proteger a paginação.
 
 **Enunciado:** Define `limitSchema = z.coerce.number().int().min(1).max(20).default(5)` e testa `undefined`, `"10"`, `"0"`, `"21"` e `"2.5"`.
+const limitSchema = z.coerce.number().int().min(1).max(20).default(5);
 
-- [ ] Concluído
+const result = limitSchema.safeParse(undefined);
+
+if (!result.success) {
+console.log(result.error.issues);
+}
+
+console.log(result.data);
+
+5 = undefned
+10=10
+[
+{
+origin: 'number',
+code: 'too_small',
+minimum: 1,
+inclusive: true,
+path: [],
+message: 'Too small: expected number to be >=1'
+}
+] = 0
+
+[
+{
+origin: 'number',
+code: 'too_big',
+maximum: 20,
+inclusive: true,
+path: [],
+message: 'Too big: expected number to be <=20'
+}
+] = 21
+undefined
+
+[
+{
+expected: 'int',
+format: 'safeint',
+code: 'invalid_type',
+path: [],
+message: 'Invalid input: expected int, received number'
+}
+] 2.5
+undefined
+
+- [x] Concluído
 
 ## Tarefa 05 — Primeiro `.refine()`
 

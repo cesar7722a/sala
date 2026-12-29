@@ -67,16 +67,26 @@ const input = {
 
 // pratica aula 25
 
-const tagSchema = z.array(z.string().trim().min(1)).min(1).max(10);
+// const tagSchema = z.array(z.string().trim().min(1)).min(1).max(10);
 
-const result = tagSchema.safeParse(["backend", "typescript"]);
+// const result = tagSchema.safeParse(["backend", "typescript"]);
+
+// if (!result.success) {
+//   console.log(result.error.issues);
+// }
+
+// console.log(result.data);
+
+// const updateCourseBodySchema = courseSchema.partial();
+
+// console.log(z.coerce.number().safeParse("1e309"));
+
+const limitSchema = z.coerce.number().int().min(1).max(20).default(5);
+
+const result = limitSchema.safeParse(2.5);
 
 if (!result.success) {
   console.log(result.error.issues);
 }
 
 console.log(result.data);
-
-const updateCourseBodySchema = courseSchema.partial();
-
-console.log(z.coerce.number().safeParse("1e309"));
