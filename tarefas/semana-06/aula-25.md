@@ -14,7 +14,43 @@
 
 **Enunciado:** Cria `tagsSchema = z.array(z.string().trim().min(1)).min(1).max(10)` e testa `[]`, `["  ", "node"]` e `["backend", "typescript"]`.
 
-- [ ] Concluído
+const tagSchema = z.array(z.string().trim().min(1)).min(1).max(10);
+
+const result = tagSchema.safeParse([]);
+
+if (!result.success) {
+console.log(result.error.issues);
+}
+
+console.log(result.data);
+
+1- [
+{
+origin: 'array',
+code: 'too_small',
+minimum: 1,
+inclusive: true,
+path: [],
+message: 'Too small: expected array to have >=1 items'
+}
+]
+undefined
+
+[
+{
+origin: 'string',
+code: 'too_small',
+minimum: 1,
+inclusive: true,
+path: [ 0 ],
+message: 'Too small: expected string to have >=1 characters'
+}
+]
+undefined
+
+[ 'backend', 'typescript' ]
+
+- [x] Concluído
 
 ## Tarefa 02 — `.partial()` para `PATCH`
 
@@ -22,7 +58,9 @@
 
 **Enunciado:** A partir de `createCourseBodySchema`, deriva `updateCourseBodySchema` com `.partial()` e escreve o tipo inferido.
 
-- [ ] Concluído
+const updateCourseBodySchema = courseSchema.partial()
+
+- [x] Concluído
 
 ## Tarefa 03 — Comportamento de `z.coerce.number()`
 
