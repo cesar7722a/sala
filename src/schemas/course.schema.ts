@@ -84,7 +84,7 @@ export const courseOfferSchema = z
   });
 
 const priceSchemas = z.preprocess(
-  (valor) => valor !== "",
+  (valor) => (valor === "" ? undefined : valor),
   z.coerce.number().nonnegative().optional(),
 );
 
