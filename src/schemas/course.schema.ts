@@ -51,6 +51,8 @@ export const courseByTitleSchema = z.object({
     .min(3, { message: "O titulo deve ter no minimo 3 caractere" }),
 });
 
+// aula 25
+
 export const courseOfferSchema = z
   .object({
     price: z.number().nonnegative(),
@@ -105,3 +107,18 @@ export const courseQuerySchema = z
       path: ["maxPrice"],
     },
   );
+
+export const searchSchema = z
+  .object({
+    search: z
+      .string()
+      .trim()
+      .optional()
+      .transform((valor) => valor?.toLowerCase()),
+    sort: z.enum(["price", "-price"]).default("price"),
+  })
+  .transform(({ search, sort }) => ({
+    search,
+    sortBy: sort === "-price" ? "price" : "price",
+    order: sort === "price" ? "asc" : "desc",
+  }));

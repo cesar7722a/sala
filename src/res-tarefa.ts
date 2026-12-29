@@ -49,18 +49,30 @@ const input = {
 
 //console.log(leve);
 
-function expectValid(schema, input: CreateCOurseDTO) {
-  const result = schema.safeParse(input);
+// function expectValid(schema, input: CreateCOurseDTO) {
+//   const result = schema.safeParse(input);
 
-  if (!result.success) {
-    console.log(result.error.issues);
-    result.error.issues.forEach((issue) => {
-      console.log(`${issue.path.join(".")}: ${issue.message}`);
-    });
-    return result.error.issues;
-  }
+//   if (!result.success) {
+//     console.log(result.error.issues);
+//     result.error.issues.forEach((issue) => {
+//       console.log(`${issue.path.join(".")}: ${issue.message}`);
+//     });
+//     return result.error.issues;
+//   }
 
-  return result.data;
+//   return result.data;
+// }
+
+// console.log(expectValid(courseSchema, input));
+
+// pratica aula 25
+
+const tagSchema = z.array(z.string().trim().min(1)).min(1).max(10);
+
+const result = tagSchema.safeParse(["backend", "typescript"]);
+
+if (!result.success) {
+  console.log(result.error.issues);
 }
 
-console.log(expectValid(courseSchema, input));
+console.log(result.data);
