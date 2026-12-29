@@ -136,7 +136,33 @@ undefined
 
 **Enunciado:** Cria `durationSchema = z.coerce.number().int().refine((n) => n >= 60, { message: "A aula deve durar pelo menos 60 segundos." })` e testa `30` e `600`.
 
-- [ ] Concluído
+const durationSchema = z.coerce
+.number()
+.int()
+.refine((n) => n >= 60, {
+message: "A aula deve durar pelo menos 60 segundos.",
+});
+
+const result = durationSchema.safeParse(30);
+
+if (!result.success) {
+console.log(result.error.issues);
+}
+
+console.log(result.data);
+
+[
+{
+code: 'custom',
+path: [],
+message: 'A aula deve durar pelo menos 60 segundos.'
+}
+]
+undefined
+
+600 = 600
+
+- [x] Concluído
 
 ---
 

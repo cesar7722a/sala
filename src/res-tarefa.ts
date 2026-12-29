@@ -81,9 +81,24 @@ const input = {
 
 // console.log(z.coerce.number().safeParse("1e309"));
 
-const limitSchema = z.coerce.number().int().min(1).max(20).default(5);
+// const limitSchema = z.coerce.number().int().min(1).max(20).default(5);
 
-const result = limitSchema.safeParse(2.5);
+// const result = limitSchema.safeParse(2.5);
+
+// if (!result.success) {
+//   console.log(result.error.issues);
+// }
+
+// console.log(result.data);
+
+const durationSchema = z.coerce
+  .number()
+  .int()
+  .refine((n) => n >= 60, {
+    message: "A aula deve durar pelo menos 60 segundos.",
+  });
+
+const result = durationSchema.safeParse(600);
 
 if (!result.success) {
   console.log(result.error.issues);
