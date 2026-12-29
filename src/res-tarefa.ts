@@ -76,3 +76,5 @@ if (!result.success) {
 }
 
 console.log(result.data);
+
+const updateCourseBodySchema = courseSchema.partial();
