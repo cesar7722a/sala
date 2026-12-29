@@ -12,7 +12,7 @@ Para além dos campos individuais: composição de objectos e arrays, validaçõ
 
 ## 2. Objectivos de Aprendizagem
 
-- [ ] Compor schemas com `z.object()`, `z.array()` e `z.enum()` e reutilizá-los entre rotas.
+- [] Compor schemas com `z.object()`, `z.array()` e `z.enum()` e reutilizá-los entre rotas.
 - [ ] Escolher entre `.refine()`, `.superRefine()` e `.transform()` conforme o caso.
 - [ ] Aplicar `z.coerce.number()` a `req.query` sem aceitar valores `NaN` ou `Infinity`.
 - [ ] Implementar validações cruzadas (`minPrice <= maxPrice`, coerência entre campos).
@@ -44,12 +44,12 @@ Exemplo típico: `minPrice <= maxPrice` — o erro deve aparecer no campo `maxPr
 
 `z.coerce.number()` aplica `Number(input)` **antes** da validação. Na prática:
 
-| Entrada (`req.query`) | `Number(input)` | Resultado |
-| --- | --- | --- |
-| `"10"` | `10` | válido |
-| `""` | `0` | passa `.int()`, falha `.positive()` |
-| `"abc"` | `NaN` | falha `z.number()` |
-| `"1e309"` | `Infinity` | falha `.finite()` |
+| Entrada (`req.query`) | `Number(input)` | Resultado                           |
+| --------------------- | --------------- | ----------------------------------- |
+| `"10"`                | `10`            | válido                              |
+| `""`                  | `0`             | passa `.int()`, falha `.positive()` |
+| `"abc"`               | `NaN`           | falha `z.number()`                  |
+| `"1e309"`             | `Infinity`      | falha `.finite()`                   |
 
 Por isso, em parâmetros de paginação use sempre `z.coerce.number().int().finite().positive()` (ou `.min(1)`) e um `.max()` defensivo. Nunca confie apenas em `z.coerce.number()`.
 
@@ -59,11 +59,11 @@ Por isso, em parâmetros de paginação use sempre `z.coerce.number().int().fini
 
 ### 4.5 Política de chaves desconhecidas
 
-| Modificador | Comportamento | Uso recomendado |
-| --- | --- | --- |
-| *default* (`strip`) | remove chaves não declaradas | rotas de escrita: ignora campos extras sem quebrar clientes |
-| `.strict()` | erro se houver chave não declarada | endpoints críticos, para detectar tentativas de Mass Assignment |
-| `.passthrough()` | mantém chaves não declaradas | evitar; abre porta a campos não validados chegarem ao Service |
+| Modificador         | Comportamento                      | Uso recomendado                                                 |
+| ------------------- | ---------------------------------- | --------------------------------------------------------------- |
+| _default_ (`strip`) | remove chaves não declaradas       | rotas de escrita: ignora campos extras sem quebrar clientes     |
+| `.strict()`         | erro se houver chave não declarada | endpoints críticos, para detectar tentativas de Mass Assignment |
+| `.passthrough()`    | mantém chaves não declaradas       | evitar; abre porta a campos não validados chegarem ao Service   |
 
 ## 5. Como Criar do Zero (Anatomia e Esqueleto Passo a Passo)
 

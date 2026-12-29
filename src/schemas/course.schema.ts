@@ -50,3 +50,35 @@ export const courseByTitleSchema = z.object({
     .string({ message: "O titulo deve ser uma string" })
     .min(3, { message: "O titulo deve ter no minimo 3 caractere" }),
 });
+
+export const courseOfferSchema = z
+  .object({
+    price: z.number().nonnegative(),
+    discountPrice: z.number().nonnegative().optional(),
+    isFree: z.boolean(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.discountPrice !== undefined && data.discountPrice >= data.price) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["discountPrice"],
+        message: "O disconto deve ser menor que o preco",
+      });
+    }
+
+    if (data.isFree && data.price === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["price"],
+        message: "O preco deve ser igual a zero",
+      });
+    }
+
+    if (!data.isFree && data.price < 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["price"],
+        message: "O preco deve ser maior que 0",
+      });
+    }
+  });
