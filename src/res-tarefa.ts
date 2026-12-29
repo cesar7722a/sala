@@ -78,3 +78,5 @@ if (!result.success) {
 console.log(result.data);
 
 const updateCourseBodySchema = courseSchema.partial();
+
+console.log(z.coerce.number().safeParse("1e309"));

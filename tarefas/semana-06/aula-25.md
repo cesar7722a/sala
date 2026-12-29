@@ -70,6 +70,11 @@ const updateCourseBodySchema = courseSchema.partial()
 
 **Dica de arranque:**`Number("") === 0`, `Number("abc") === NaN`, `Number("1e309") === Infinity`.
 
+{ success: true, data: 42 }
+{ success: true, data: 0 }
+{ success: false, error: [Getter/Setter] }
+{ success: false, error: [Getter/Setter] }
+
 - [ ] Concluído
 
 ## Tarefa 04 — Limites defensivos de `limit`
