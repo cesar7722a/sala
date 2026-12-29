@@ -176,7 +176,33 @@ undefined
 
 **Dica de arranque:** `ctx.addIssue({ code: "custom", path: ["maxPrice"], message: "..." })`.
 
-- [ ] Concluído
+const priceSchema = z
+.preprocess(
+(valor) => (valor === "" ? undefined : valor),
+z.number().nonnegative(),
+)
+.optional();
+
+const priceRangeSchema = z
+.object({
+minPrice: priceSchema,
+maxPrice: priceSchema,
+})
+.superRefine((data, ctx) => {
+if (
+data.minPrice !== undefined &&
+data.maxPrice !== undefined &&
+data.minPrice > data.maxPrice
+) {
+ctx.addIssue({
+code: "custom",
+path: ["maxPrice"],
+message: "O maxprice deve ser maior ou igual a minPrice",
+});
+}
+});
+
+- [x] Concluído
 
 ## Tarefa 07 — `.transform()` para `Date`
 

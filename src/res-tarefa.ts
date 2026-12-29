@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { number, z } from "zod";
 
 const courseSchema = z
   .object({
@@ -91,17 +91,43 @@ const input = {
 
 // console.log(result.data);
 
-const durationSchema = z.coerce
-  .number()
-  .int()
-  .refine((n) => n >= 60, {
-    message: "A aula deve durar pelo menos 60 segundos.",
+// const durationSchema = z.coerce
+//   .number()
+//   .int()
+//   .refine((n) => n >= 60, {
+//     message: "A aula deve durar pelo menos 60 segundos.",
+//   });
+
+// const result = durationSchema.safeParse(600);
+
+// if (!result.success) {
+//   console.log(result.error.issues);
+// }
+
+// console.log(result.data);
+
+const priceSchema = z
+  .preprocess(
+    (valor) => (valor === "" ? undefined : valor),
+    z.number().nonnegative(),
+  )
+  .optional();
+
+const priceRangeSchema = z
+  .object({
+    minPrice: priceSchema,
+    maxPrice: priceSchema,
+  })
+  .superRefine((data, ctx) => {
+    if (
+      data.minPrice !== undefined &&
+      data.maxPrice !== undefined &&
+      data.minPrice > data.maxPrice
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["maxPrice"],
+        message: "O maxprice deve ser maior ou igual a minPrice",
+      });
+    }
   });
-
-const result = durationSchema.safeParse(600);
-
-if (!result.success) {
-  console.log(result.error.issues);
-}
-
-console.log(result.data);
