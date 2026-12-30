@@ -236,7 +236,7 @@ message: "O maxprice deve ser maior ou igual a minPrice",
 
 **Dica de arranque:** ver `model Lesson` em `prisma/schema.prisma:45-57`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ---
 
