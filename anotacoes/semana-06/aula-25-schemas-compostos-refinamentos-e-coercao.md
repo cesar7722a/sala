@@ -13,10 +13,10 @@ Para além dos campos individuais: composição de objectos e arrays, validaçõ
 ## 2. Objectivos de Aprendizagem
 
 - [x] Compor schemas com `z.object()`, `z.array()` e `z.enum()` e reutilizá-los entre rotas.
-- [ ] Escolher entre `.refine()`, `.superRefine()` e `.transform()` conforme o caso.
-- [ ] Aplicar `z.coerce.number()` a `req.query` sem aceitar valores `NaN` ou `Infinity`.
-- [ ] Implementar validações cruzadas (`minPrice <= maxPrice`, coerência entre campos).
-- [ ] Compreender o efeito de `.strict()`, `.strip()` e `.passthrough()` na defesa contra Mass Assignment.
+- [x] Escolher entre `.refine()`, `.superRefine()` e `.transform()` conforme o caso.
+- [x] Aplicar `z.coerce.number()` a `req.query` sem aceitar valores `NaN` ou `Infinity`.
+- [x] Implementar validações cruzadas (`minPrice <= maxPrice`, coerência entre campos).
+- [x] Compreender o efeito de `.strict()`, `.strip()` e `.passthrough()` na defesa contra Mass Assignment.
 
 ## 3. Pré-requisitos
 
