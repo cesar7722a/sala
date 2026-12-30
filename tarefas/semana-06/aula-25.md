@@ -256,7 +256,27 @@ message: "O maxprice deve ser maior ou igual a minPrice",
 
 **Enunciado:** Cria `createReviewBodySchema` com `rating` (inteiro 1–5), `comment` (5–500, sem ser só espaços), `studentId` e `courseId` (UUID), usando `.superRefine()` para o comentário.
 
-- [ ] Concluído
+const createReviewBodySchema = z
+.object({
+rating: z.int().min(1).max(5),
+comment: z.preprocess(
+(valor) => (valor === "" ? undefined : valor),
+z.string().trim().min(5).max(500),
+),
+studentId: z.uuid(),
+courseId: z.uuid(),
+})
+.superRefine((data, ctx) => {
+if (data.comment.length > 501 || data.comment.length < 5) {
+ctx.addIssue({
+code: "custom",
+path: ["comment"],
+message: "comment nao deve ter menos de 5 ou maior de 500 caracteres",
+});
+}
+});
+
+- [x] Concluído
 
 ## Tarefa 13 — `PATCH` obrigando a pelo menos um campo
 

@@ -140,3 +140,23 @@ const result = isoDateSchema.parse("2026-13-50");
 
 console.log(result);
 console.log(result instanceof Date);
+
+const createReviewBodySchema = z
+  .object({
+    rating: z.int().min(1).max(5),
+    comment: z.preprocess(
+      (valor) => (valor === "" ? undefined : valor),
+      z.string().trim().min(5).max(500),
+    ),
+    studentId: z.uuid(),
+    courseId: z.uuid(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.comment.length > 501 || data.comment.length < 5) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["comment"],
+        message: "comment nao deve ter menos de 5 ou maior de 500 caracteres",
+      });
+    }
+  });
