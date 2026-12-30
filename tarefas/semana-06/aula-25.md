@@ -226,7 +226,7 @@ message: "O maxprice deve ser maior ou igual a minPrice",
 
 **Enunciado:** Define `sortBySchema = z.enum(["createdAt", "title", "price"])` e `sortOrderSchema = z.enum(["asc", "desc"])`, testando `"email"` como entrada inválida.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 10 — Schema de `Lesson`
 
