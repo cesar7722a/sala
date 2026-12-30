@@ -106,28 +106,37 @@ const input = {
 
 // console.log(result.data);
 
-const priceSchema = z
-  .preprocess(
-    (valor) => (valor === "" ? undefined : valor),
-    z.number().nonnegative(),
-  )
-  .optional();
+// const priceSchema = z
+//   .preprocess(
+//     (valor) => (valor === "" ? undefined : valor),
+//     z.number().nonnegative(),
+//   )
+//   .optional();
 
-const priceRangeSchema = z
-  .object({
-    minPrice: priceSchema,
-    maxPrice: priceSchema,
-  })
-  .superRefine((data, ctx) => {
-    if (
-      data.minPrice !== undefined &&
-      data.maxPrice !== undefined &&
-      data.minPrice > data.maxPrice
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["maxPrice"],
-        message: "O maxprice deve ser maior ou igual a minPrice",
-      });
-    }
-  });
+// const priceRangeSchema = z
+//   .object({
+//     minPrice: priceSchema,
+//     maxPrice: priceSchema,
+//   })
+//   .superRefine((data, ctx) => {
+//     if (
+//       data.minPrice !== undefined &&
+//       data.maxPrice !== undefined &&
+//       data.minPrice > data.maxPrice
+//     ) {
+//       ctx.addIssue({
+//         code: "custom",
+//         path: ["maxPrice"],
+//         message: "O maxprice deve ser maior ou igual a minPrice",
+//       });
+//     }
+//   });
+
+const isoDateSchema = z.iso.date().transform((valor) => new Date(valor));
+
+type IsoDate = z.infer<typeof isoDateSchema>;
+
+const result = isoDateSchema.parse("2026-13-50");
+
+console.log(result);
+console.log(result instanceof Date);

@@ -210,7 +210,7 @@ message: "O maxprice deve ser maior ou igual a minPrice",
 
 **Enunciado:** Cria `isoDateSchema` que valide uma string ISO e a transforme em `Date`; confirma que `z.infer<typeof isoDateSchema>` é `Date`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 08 — Política de chaves desconhecidas
 
