@@ -218,7 +218,7 @@ message: "O maxprice deve ser maior ou igual a minPrice",
 
 **Enunciado:** Aplica o objecto `{ title: "Curso", isPublished: true }` a um schema sem `.strict()` (strip padrão), a um com `.strict()` e a um com `.passthrough()`; regista as três saídas.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 09 — Enum de ordenação
 
