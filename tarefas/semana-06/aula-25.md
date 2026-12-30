@@ -292,7 +292,7 @@ message: "comment nao deve ter menos de 5 ou maior de 500 caracteres",
 
 **Enunciado:** Cria `z.string().trim().transform((s) => Number(s)).refine((n) => n > 0)` e documenta o tipo inferido e a ordem em que cada passo executa.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 15 — Schema de `Enrollment`
 
