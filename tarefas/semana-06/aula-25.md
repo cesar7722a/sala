@@ -248,7 +248,7 @@ message: "O maxprice deve ser maior ou igual a minPrice",
 
 **Enunciado:** Cria `listLessonsQuerySchema` com `page` (default 1), `limit` (default 10, máx. 50), `sortBy` (`"order" | "durationSeconds" | "createdAt"`) e `sortOrder` (`"asc" | "desc"`), com `.strict()`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 12 — Schema de `Review`
 
