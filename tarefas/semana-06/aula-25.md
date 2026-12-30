@@ -300,4 +300,6 @@ message: "comment nao deve ter menos de 5 ou maior de 500 caracteres",
 
 **Enunciado:** Cria `createEnrollmentBodySchema` com `courseId` e `studentId` UUID e explica por que `@@unique([courseId, studentId])` em `prisma/schema.prisma:97` torna a validação de duplicados uma responsabilidade partilhada com a base de dados.
 
-- [ ] Concluído
+A ideia principal: o Zod valida a estrutura dos dados antes de chegar à base de dados, enquanto o Prisma e a base de dados garantem que os dados respeitam as regras de integridade, incluindo a unicidade.
+
+- [x] Concluído
