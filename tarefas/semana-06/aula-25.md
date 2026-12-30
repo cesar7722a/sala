@@ -284,7 +284,7 @@ message: "comment nao deve ter menos de 5 ou maior de 500 caracteres",
 
 **Enunciado:** Deriva `updateLessonBodySchema` com `.partial()` e adiciona `.refine((data) => Object.keys(data).length > 0, { message: "..." })`.
 
-- [ ] Concluído
+- [x] Concluído
 
 ## Tarefa 14 — Ordem das transformações
 
