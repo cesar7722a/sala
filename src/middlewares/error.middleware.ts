@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { AppError } from "../errors/AppError.js";
 import { Prisma } from "../generated/prisma/client.js";
+import { ValidationError } from "../errors/ValidationError.js";
 
 /**
  * Middleware Global de Tratamento de Erros
@@ -12,6 +13,14 @@ export default function errorMiddleware(
   res: Response,
   _next: NextFunction,
 ): void {
+  if (err instanceof ValidationError) {
+    res.status(400).json({
+      message: err.message,
+      errors: err.errors,
+    });
+    return;
+  }
+
   if (err instanceof AppError) {
     res.status(err.statusCode).json({
       status: "error",
