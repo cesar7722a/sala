@@ -188,13 +188,13 @@ Constrói um schema `listLessonsQuerySchema` para `GET /api/v1/courses/:courseId
 
 ## 12. O que Aprendi
 
-- [ ] `.refine()` para uma regra; `.superRefine()` para regras cruzadas com `path` específico.
-- [ ] `z.coerce` converte antes de validar: sempre acompanhar de `.int().finite().min()/max()`.
-- [ ] `.transform()` altera o valor e o tipo inferido por `z.infer`.
-- [ ] Enums fechados protegem contra ordenação/injecção via query string.
+- [x] `.refine()` para uma regra; `.superRefine()` para regras cruzadas com `path` específico.
+- [x] `z.coerce` converte antes de validar: sempre acompanhar de `.int().finite().min()/max()`.
+- [x] `.transform()` altera o valor e o tipo inferido por `z.infer`.
+- [x] Enums fechados protegem contra ordenação/injecção via query string.
 
 ## 13. Critérios de Conclusão
 
-- [ ] Todos os exemplos de código foram executados e compreendidos.
-- [ ] Os exercícios práticos e o desafio individual foram concluídos.
-- [ ] Os conceitos foram documentados de forma clara.
+- [x] Todos os exemplos de código foram executados e compreendidos.
+- [x] Os exercícios práticos e o desafio individual foram concluídos.
+- [x] Os conceitos foram documentados de forma clara.
