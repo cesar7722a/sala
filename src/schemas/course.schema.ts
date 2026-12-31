@@ -1,4 +1,4 @@
-import { string, z } from "zod";
+import { z } from "zod";
 
 export const createCourseBodySchema = z
   .object({
@@ -123,45 +123,15 @@ export const searchSchema = z
     order: sort === "price" ? "asc" : "desc",
   }));
 
-// src/schemas/course.schema.ts
-
-// export const createCourseBodySchema = z
-//   .object({
-//     title: z.string().trim().min(3).max(120),
-
-//     description: z.string().trim().min(1).max(1000),
-
-//     price: z.number().positive(),
-
-//     instructorId: z.number().int().positive(),
-//   })
-//   .strict();
-
-export const courseParamsSchema = z.object({
-  id: z.uuid(),
-});
-
-export const publishCourseBodySchema = z
-  .object({
-    isPublished: z.boolean(),
-  })
-  .strict();
-
-export const paginationQuerySchema = z.object({
-  page: z.coerce.number().int().positive().default(1),
-
-  limit: z.coerce.number().int().min(1).max(100).default(10),
-});
-
 export const createCourseValidation = {
   body: createCourseBodySchema,
 };
 
 export const publishCourseValidation = {
-  params: courseParamsSchema,
-  body: publishCourseBodySchema,
+  params: courseParamsIdSchema,
+  body: coursePublishedBodySchema,
 };
 
 export const listCoursesValidation = {
-  query: paginationQuerySchema,
+  query: paginstionSchemas,
 };
